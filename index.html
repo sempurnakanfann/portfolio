@@ -316,6 +316,26 @@ img{max-width:100%}
 }
 .project-actions button:hover,.project-actions a:hover{background:var(--text);color:var(--bg)}
 
+
+/* WEBSITE COLLECTION */
+.website-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:34px 0 18px}
+.website-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.website-card{overflow:hidden;position:relative}
+.website-thumb{height:175px;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#e9e0d2,#bca98e);color:#514637}
+.website-thumb img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.website-thumb span{font:italic 27px 'Playfair Display';z-index:1;text-shadow:0 2px 14px #fff9}
+.website-info{padding:20px}
+.website-info h3{font:23px 'Playfair Display';margin-bottom:8px}
+.website-info p{font-size:12px;color:var(--muted);line-height:1.8}
+.website-card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.website-card-actions a,.website-card-actions button{padding:9px 12px;border-radius:9px;border:1px solid var(--line);background:var(--solid);color:var(--text);font-size:10px;font-weight:700}
+.website-card-actions button{cursor:pointer}
+.website-empty{grid-column:1/-1;padding:28px;border:1px dashed var(--line);border-radius:16px;text-align:center;color:var(--muted);font-size:12px}
+.website-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.website-form-grid .full{grid-column:1/-1}
+#websiteOwnerBtn[hidden]{display:none}
+@media(max-width:650px){.website-grid{grid-template-columns:1fr}.website-form-grid{grid-template-columns:1fr}.website-form-grid .full{grid-column:auto}}
+
 /* TIMELINE */
 .timeline{border-left:1px solid var(--line);margin:38px 0 0 10px}
 .timeline-item{position:relative;padding:0 0 38px 28px}
@@ -867,6 +887,20 @@ body.egg-flash{animation:eggFlash .65s ease}
   </article>
 
  </div>
+
+ <div class="website-tools">
+  <div>
+   <span class="eyebrow">MORE THAN JUST PROJECTS</span>
+   <h3 class="heading" style="font-size:clamp(25px,3vw,36px);margin:8px 0">Websites I've <em>built.</em></h3>
+   <p class="desc" style="margin:0">A growing collection of websites I've created and published.</p>
+  </div>
+  <button class="btn primary" id="websiteOwnerBtn" type="button" hidden>＋ Add Website</button>
+ </div>
+ <div class="website-grid" id="websiteGrid">
+  <div class="website-empty">Your website collection will appear here ✦</div>
+ </div>
+
+ </div>
 </div>
 </section>
 
@@ -1061,7 +1095,7 @@ Type "help" to see available commands.
    <p>Whether it's a creative idea, a project collaboration or simply a conversation about technology, let's connect.</p>
    <div class="contact-actions">
     <a class="btn primary" href="https://github.com/sempurnakanfann" target="_blank">GitHub ↗</a>
-    <a class="btn secondary" href="mailto:m-11308723@moe-dl.edu.my">Email Me ↗</a>
+    <a class="btn secondary" href="mailto:m-113082723@moe-dl.edu.my>Email Me ↗</a>
    </div>
   </div>
  </div>
@@ -1138,6 +1172,25 @@ Type "help" to see available commands.
   <label for="ownerImageCaption">Caption (optional)</label>
   <textarea id="ownerImageCaption" rows="3" maxlength="300" placeholder="Write a short caption..."></textarea>
   <div class="owner-actions"><button class="btn secondary" type="button" data-close-owner="ownerUploadModal">Cancel</button><button class="btn primary" id="ownerUploadSubmit" type="button">Publish photo ↗</button></div>
+ </div>
+</div>
+
+
+<div class="modal" id="websiteEditorModal" aria-hidden="true">
+ <div class="owner-box">
+  <button class="owner-close" type="button" id="closeWebsiteEditor">✕</button>
+  <span class="eyebrow">WEBSITE COLLECTION</span>
+  <h3>Add a website.</h3>
+  <p>Add the details of a website you've created. It will be saved in this browser.</p>
+  <div class="website-form-grid">
+   <div class="full"><label for="websiteTitle">Website name</label><input id="websiteTitle" maxlength="60" placeholder="e.g. My Creative Website"></div>
+   <div class="full"><label for="websiteUrl">Website link</label><input id="websiteUrl" type="url" placeholder="https://yourwebsite.com"></div>
+   <div class="full"><label for="websiteDescription">Short description</label><textarea id="websiteDescription" rows="3" maxlength="240" placeholder="What does this website do?"></textarea></div>
+   <div><label for="websiteCategory">Category</label><select id="websiteCategory"><option>Web Application</option><option>Creative</option><option>Developer Tool</option><option>Personal</option><option>Other</option></select></div>
+   <div><label for="websiteImage">Cover image URL (optional)</label><input id="websiteImage" type="url" placeholder="https://..."></div>
+   <div class="full"><label for="websiteTech">Technologies (comma separated)</label><input id="websiteTech" maxlength="120" placeholder="HTML, CSS, JavaScript"></div>
+  </div>
+  <div class="owner-actions"><button class="btn secondary" type="button" id="cancelWebsiteEditor">Cancel</button><button class="btn primary" type="button" id="saveWebsiteBtn">Save Website ↗</button></div>
  </div>
 </div>
 
@@ -1361,6 +1414,108 @@ $$('[data-filter]').forEach(button=>{
  });
 });
 
+
+/* =====================================
+   OWNER WEBSITE COLLECTION
+   Stored locally in this browser (localStorage).
+===================================== */
+let portfolioWebsites=[];
+function setWebsiteOwnerAccess(){
+ const button=$('#websiteOwnerBtn');
+ if(button)button.hidden=!ownerToken;
+}
+function renderWebsiteCollection(){
+ const grid=$('#websiteGrid');
+ if(!grid)return;
+ grid.replaceChildren();
+ if(!portfolioWebsites.length){
+  const empty=document.createElement('div');empty.className='website-empty';
+  empty.textContent='No extra websites added yet. Your next creation can live here ✦';
+  grid.append(empty);return;
+ }
+ portfolioWebsites.forEach((site,index)=>{
+  const card=document.createElement('article');card.className='website-card glass';
+  const cover=document.createElement('div');cover.className='website-thumb';
+  if(site.image){
+   const img=document.createElement('img');img.src=site.image;img.alt=site.title+' preview';img.loading='lazy';
+   img.onerror=()=>img.remove();cover.append(img);
+  }
+  const coverText=document.createElement('span');coverText.textContent=site.title;cover.append(coverText);
+  const info=document.createElement('div');info.className='website-info';
+  const category=document.createElement('div');category.className='project-meta';
+  const categoryLabel=document.createElement('span');categoryLabel.textContent=(site.category||'WEBSITE').toUpperCase();
+  const number=document.createElement('span');number.textContent=String(index+1).padStart(2,'0');
+  category.append(categoryLabel,number);
+  const title=document.createElement('h3');title.textContent=site.title;
+  const description=document.createElement('p');description.textContent=site.description||'A website built with curiosity and creativity.';
+  const tags=document.createElement('div');tags.className='tags';
+  (site.tech||[]).slice(0,6).forEach(value=>{const tag=document.createElement('span');tag.className='tag';tag.textContent=value;tags.append(tag);});
+  const actions=document.createElement('div');actions.className='website-card-actions';
+  const visit=document.createElement('a');visit.href=site.url;visit.target='_blank';visit.rel='noopener noreferrer';visit.textContent='Visit Website ↗';
+  actions.append(visit);
+  if(ownerToken){
+   const remove=document.createElement('button');remove.type='button';remove.textContent='Remove';
+   remove.addEventListener('click',async()=>{
+    if(!confirm('Remove "'+site.title+'" from the website collection?'))return;
+    remove.disabled=true;
+    try{
+     const result=await apiPost({action:'deleteWebsite',token:ownerToken,id:site.id});
+     if(!result.success)throw new Error(result.message||'Could not remove website.');
+     await loadWebsiteCollection();notify('Website removed.');
+    }catch(error){notify(error.message||'Unable to remove website.');remove.disabled=false;}
+   });
+   actions.append(remove);
+  }
+  info.append(category,title,description,tags,actions);
+  card.append(cover,info);grid.append(card);
+ });
+}
+async function loadWebsiteCollection(){
+ const grid=$('#websiteGrid');
+ if(grid){const loading=document.createElement('div');loading.className='website-empty';loading.textContent='Loading websites ✦';grid.replaceChildren(loading);}
+ try{
+  const result=await apiGet('websites');
+  if(!result.success)throw new Error(result.message||'Unable to load websites.');
+  portfolioWebsites=Array.isArray(result.items)?result.items:[];
+  renderWebsiteCollection();
+ }catch(error){
+  if(grid){const msg=document.createElement('div');msg.className='website-empty';msg.textContent='Website collection unavailable. Check the Apps Script URL and deployment.';grid.replaceChildren(msg);}
+ }
+}
+function openWebsiteEditor(){
+ $('#websiteEditorModal').classList.add('open');document.body.style.overflow='hidden';
+}
+function closeWebsiteEditor(){
+ $('#websiteEditorModal').classList.remove('open');document.body.style.overflow='';
+}
+async function savePortfolioWebsite(){
+ const title=$('#websiteTitle').value.trim();
+ let url=$('#websiteUrl').value.trim();
+ const description=$('#websiteDescription').value.trim();
+ if(!title||!url){notify('Enter the website name and link first.');return;}
+ try{
+  const parsed=new URL(url);
+  if(!['http:','https:'].includes(parsed.protocol))throw new Error();
+  url=parsed.href;
+ }catch(error){notify('Please enter a valid website URL (https://...).');return;}
+ const image=$('#websiteImage').value.trim();
+ if(image){try{const parsedImage=new URL(image);if(!['http:','https:'].includes(parsedImage.protocol))throw new Error();}catch(error){notify('Cover image must be a valid http or https URL.');return;}}
+ const tech=$('#websiteTech').value.split(',').map(value=>value.trim()).filter(Boolean).slice(0,8);
+ const button=$('#saveWebsiteBtn');button.disabled=true;button.textContent='Saving...';
+ try{
+  const result=await apiPost({action:'addWebsite',token:ownerToken,title,url,description,category:$('#websiteCategory').value,image,tech});
+  if(!result.success)throw new Error(result.message||'Could not save website.');
+  ['websiteTitle','websiteUrl','websiteDescription','websiteImage','websiteTech'].forEach(id=>$('#'+id).value='');
+  closeWebsiteEditor();await loadWebsiteCollection();notify('Website added to your collection!');
+ }catch(error){notify(error.message||'Unable to save website.');}
+ finally{button.disabled=false;button.textContent='Save Website ↗';}
+}
+$('#websiteOwnerBtn')?.addEventListener('click',openWebsiteEditor);
+$('#closeWebsiteEditor')?.addEventListener('click',closeWebsiteEditor);
+$('#cancelWebsiteEditor')?.addEventListener('click',closeWebsiteEditor);
+$('#saveWebsiteBtn')?.addEventListener('click',savePortfolioWebsite);
+$('#websiteEditorModal')?.addEventListener('click',event=>{if(event.target.id==='websiteEditorModal')closeWebsiteEditor();});
+
 /* =====================================
    PROJECT PREVIEW
 ===================================== */
@@ -1400,6 +1555,8 @@ const API_URL='https://script.google.com/macros/s/AKfycbwf1j08ZS-ezpqmHRp1ykcZ88
 let ownerToken=sessionStorage.getItem('sf_owner_token')||'';
 let cloudGallery=[];
 let galleryFilter='all';
+setWebsiteOwnerAccess();
+loadWebsiteCollection();
 
 function openOwnerLogin(){
  if(ownerToken){openOwnerModal('ownerUploadModal');return;}
@@ -1427,7 +1584,7 @@ async function ownerLogin(){
  try{
   const result=await apiPost({action:'login',password});
   if(!result.success)throw new Error(result.message||'Incorrect password.');
-  ownerToken=result.token;sessionStorage.setItem('sf_owner_token',ownerToken);
+  ownerToken=result.token;sessionStorage.setItem('sf_owner_token',ownerToken);setWebsiteOwnerAccess();renderWebsiteCollection();
   $('#ownerPassword').value='';closeOwnerModal('ownerLoginModal');openOwnerModal('ownerUploadModal');
   notify('Gallery unlocked.');
  }catch(error){notify(error.message||'Unable to connect to gallery service.');}
@@ -1465,7 +1622,7 @@ async function uploadCloudPhoto(){
  try{
   const base64=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result.split(',')[1]);reader.onerror=reject;reader.readAsDataURL(file);});
   const result=await apiPost({action:'upload',token:ownerToken,title,category:$('#ownerImageCategory').value,caption:$('#ownerImageCaption').value,mimeType:file.type,base64});
-  if(!result.success){if(result.code==='UNAUTHORIZED'){ownerToken='';sessionStorage.removeItem('sf_owner_token');closeOwnerModal('ownerUploadModal');openOwnerModal('ownerLoginModal');}throw new Error(result.message||'Upload failed.');}
+  if(!result.success){if(result.code==='UNAUTHORIZED'){ownerToken='';sessionStorage.removeItem('sf_owner_token');setWebsiteOwnerAccess();closeOwnerModal('ownerUploadModal');openOwnerModal('ownerLoginModal');}throw new Error(result.message||'Upload failed.');}
   $('#ownerImage').value='';$('#ownerImageTitle').value='';$('#ownerImageCaption').value='';closeOwnerModal('ownerUploadModal');notify('Photo published to your gallery!');await loadCloudGallery();
  }catch(error){notify(error.message||'Upload failed.');}
  finally{button.disabled=false;button.textContent='Publish photo ↗';}
