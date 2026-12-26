@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f4ed">
+<title>sempurnakanfann. — Digital Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#f7f4ed;
+ --card:rgba(255,255,255,.72);
+ --solid:#fffefa;
+ --text:#302e28;
+ --muted:#898477;
+ --gold:#aa8e6a;
+ --line:rgba(100,85,62,.13);
+ --shadow:0 18px 55px rgba(68,54,34,.07);
+ --radius:23px;
+}
+body.dark{
+ --bg:#201f1b;
+ --card:rgba(48,46,40,.8);
+ --solid:#302e28;
+ --text:#f6f1e8;
+ --muted:#aaa397;
+ --gold:#d2b38b;
+ --line:rgba(255,255,255,.1);
+ --shadow:0 18px 55px rgba(0,0,0,.2);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ background:
+ radial-gradient(at 10% 15%,#e9dfce55,transparent 35%),
+ radial-gradient(at 90% 65%,#e5d9c555,transparent 35%),
+ var(--bg);
+ color:var(--text);
+ font-family:'DM Sans',sans-serif;
+ transition:background .4s,color .4s;
+ overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+::selection{background:#d7c2a2;color:#302820}
+img{max-width:100%}
+
+.ambient{
+ position:fixed;width:380px;height:380px;
+ border-radius:50%;filter:blur(100px);
+ opacity:.15;pointer-events:none;z-index:-1;
+ animation:float 15s ease-in-out infinite alternate;
+}
+.ambient.one{background:#cbb28e;top:-160px;left:-140px}
+.ambient.two{background:#e4cda9;right:-170px;bottom:5%}
+@keyframes float{
+ to{transform:translate(65px,60px)}
+}
+
+/* LOADER */
+.loader{
+ position:fixed;inset:0;z-index:1000;
+ background:var(--bg);display:grid;place-items:center;
+ transition:.6s;
+}
+.loader.hide{opacity:0;visibility:hidden}
+.loader-logo{font:42px 'Playfair Display';text-align:center}
+.loader-line{
+ height:2px;width:150px;background:var(--line);margin:20px auto;overflow:hidden;
+}
+.loader-line:after{
+ content:"";display:block;width:40%;height:100%;
+ background:var(--gold);animation:loading 1s infinite;
+}
+@keyframes loading{to{transform:translateX(400%)}}
+
+/* PROGRESS */
+.progress{
+ position:fixed;top:0;left:0;height:3px;
+ width:0;background:var(--gold);z-index:300;
+}
+
+/* NAV */
+.nav{
+ position:fixed;top:16px;left:50%;
+ transform:translateX(-50%);
+ width:min(1150px,94%);
+ padding:12px 18px;
+ display:flex;align-items:center;
+ justify-content:space-between;gap:10px;
+ border:1px solid var(--line);
+ border-radius:19px;
+ background:var(--card);
+ backdrop-filter:blur(25px);
+ -webkit-backdrop-filter:blur(25px);
+ box-shadow:var(--shadow);
+ z-index:200;
+}
+.logo{
+ font:600 22px 'Playfair Display';
+ letter-spacing:-1px;white-space:nowrap;
+}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;align-items:center;gap:2px}
+.nav-links a{
+ font-size:10px;font-weight:700;
+ color:var(--muted);
+ padding:10px 10px;border-radius:10px;
+ transition:.3s;
+}
+.nav-links a:hover,.nav-links a.active{
+ background:var(--solid);color:var(--text);
+}
+.nav-right{display:flex;gap:6px}
+.icon-btn,.menu-btn{
+ width:35px;height:35px;border-radius:11px;
+ background:var(--solid);border:1px solid var(--line);
+ color:var(--text);font-size:12px;
+}
+.menu-btn{display:none}
+
+/* COMMON */
+.container{width:min(1100px,90%);margin:auto}
+.page{
+ display:none;min-height:100vh;padding:135px 0 85px;
+}
+.page.active{
+ display:block;
+ animation:pageIn .55s ease both;
+}
+@keyframes pageIn{
+ from{opacity:0;transform:translateY(16px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.eyebrow{
+ color:var(--gold);font-size:10px;
+ letter-spacing:2.5px;font-weight:800;
+ display:flex;align-items:center;gap:10px;
+}
+.eyebrow:before{content:"";width:22px;height:1px;background:var(--gold)}
+.heading{
+ font:500 clamp(37px,5vw,56px)/1.15 'Playfair Display';
+ letter-spacing:-1.5px;margin:18px 0;
+}
+.heading em{color:var(--gold)}
+.desc{color:var(--muted);font-size:13px;line-height:1.9;max-width:580px}
+.glass{
+ background:var(--card);
+ border:1px solid var(--line);
+ backdrop-filter:blur(20px);
+ -webkit-backdrop-filter:blur(20px);
+ border-radius:var(--radius);
+ box-shadow:var(--shadow);
+}
+.btn{
+ display:inline-flex;align-items:center;justify-content:center;
+ gap:8px;padding:12px 18px;border-radius:11px;
+ font-size:11px;font-weight:700;
+ border:1px solid var(--line);transition:.3s;
+}
+.btn:hover{transform:translateY(-3px)}
+.primary{background:var(--text);color:var(--bg)}
+.secondary{background:var(--card);color:var(--text)}
+.tag{
+ padding:7px 10px;border-radius:8px;
+ background:var(--solid);border:1px solid var(--line);
+ font-size:10px;color:var(--muted);
+ display:inline-block;
+}
+.reveal{
+ opacity:0;transform:translateY(22px);
+ transition:opacity .8s,transform .8s;
+}
+.reveal.show{opacity:1;transform:translateY(0)}
+
+/* SAFETY: never leave content invisible when a page first becomes active */
+.page.active .reveal{
+ opacity:1;
+ transform:none;
+}
+
+/* HOME */
+.hero{
+ min-height:520px;display:grid;
+ grid-template-columns:1.2fr .8fr;gap:35px;align-items:center;
+}
+.hero h1{
+ font:500 clamp(54px,7vw,83px)/1.08 'DM Sans';
+ letter-spacing:-5px;margin:25px 0;
+}
+.hero h1 em{font:italic 500 1em 'Playfair Display';color:var(--gold)}
+.hero-copy{max-width:490px;color:var(--muted);font-size:14px;line-height:1.9}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+.status{margin-top:30px;font-size:11px;color:var(--muted);display:flex;gap:9px;align-items:center}
+.status i{width:8px;height:8px;border-radius:50%;background:#8aa37e;box-shadow:0 0 0 4px #8aa37e25}
+.hero-art{
+ height:370px;position:relative;
+ display:grid;place-items:center;overflow:hidden;
+}
+.orbit{
+ width:290px;height:290px;border:1px solid #aa8e6a55;
+ border-radius:50%;position:absolute;animation:rotate 25s linear infinite;
+}
+.orbit:before{content:"✦";position:absolute;right:10px;top:35px;color:var(--gold)}
+.orbit:after{content:"✧";position:absolute;left:10px;bottom:30px;color:var(--gold)}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.monogram{
+ width:205px;height:205px;border-radius:50%;
+ display:grid;place-items:center;
+ background:linear-gradient(140deg,#eee3d1,#c8ae89);
+ color:white;font:120px 'Playfair Display';
+ box-shadow:0 20px 60px #a58d6b30;
+ animation:breathe 5s ease-in-out infinite;
+}
+@keyframes breathe{50%{transform:translateY(-12px) scale(1.03)}}
+.profile-img{
+ width:205px;height:205px;border-radius:50%;
+ object-fit:cover;border:5px solid var(--solid);
+ box-shadow:var(--shadow);
+}
+.art-label{
+ position:absolute;bottom:20px;left:20px;right:20px;
+ display:flex;justify-content:space-between;color:var(--muted);font-size:9px;
+}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:15px}
+.stat{padding:22px}
+.stat strong{font:29px 'Playfair Display';display:block;margin-bottom:7px}
+.stat span{font-size:11px;color:var(--muted)}
+
+/* DASHBOARD */
+.dashboard{
+ display:grid;grid-template-columns:1.2fr .8fr;
+ gap:16px;margin-top:30px;
+}
+.dash-card{padding:23px}
+.dash-label{font-size:10px;color:var(--muted);letter-spacing:1px}
+.clock{
+ font:clamp(36px,5vw,54px) 'Playfair Display';
+ letter-spacing:-2px;margin:14px 0 5px;
+}
+.dash-date{font-size:12px;color:var(--muted)}
+.dash-bottom{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.dash-bottom .tag{font-size:10px}
+.quick-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.quick-stat{padding:17px}
+.quick-stat strong{font:26px 'Playfair Display';display:block}
+.quick-stat span{font-size:10px;color:var(--muted)}
+.quote-card{
+ grid-column:1/-1;padding:24px;
+ font:italic 22px 'Playfair Display';color:var(--gold);
+}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-top:35px}
+.about-card{padding:27px}
+.about-card h3{font:24px 'Playfair Display';margin-bottom:15px}
+.about-card p{font-size:13px;color:var(--muted);line-height:1.9}
+.info{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}
+.info span:last-child{color:var(--muted)}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:35px}
+.skill{padding:24px;transition:.4s}
+.skill:hover{transform:translateY(-7px)}
+.symbol{font-size:27px;color:var(--gold);margin-bottom:16px}
+.skill h3{font:22px 'Playfair Display';margin-bottom:10px}
+.skill p{font-size:12px;color:var(--muted);line-height:1.8}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}
+
+/* PROJECTS */
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:27px 0}
+.filter{
+ padding:10px 14px;border-radius:9px;
+ border:1px solid var(--line);background:var(--card);
+ color:var(--muted);font-size:10px;
+}
+.filter.active{background:var(--text);color:var(--bg)}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.project{overflow:hidden;transition:.4s}
+.project:hover{transform:translateY(-7px)}
+.project[hidden]{display:none}
+.project-cover{
+ height:200px;display:grid;place-items:center;
+ position:relative;overflow:hidden;
+ background:linear-gradient(135deg,#eadfce,#c9b493);
+}
+.cover-2{background:linear-gradient(135deg,#e9e4d9,#c7bca9)}
+.cover-3{background:linear-gradient(135deg,#d8d1c5,#a99b85)}
+.cover-4{background:linear-gradient(135deg,#e5ddd0,#b8aa96)}
+.cover-5{background:linear-gradient(135deg,#e8dfd1,#c8b8a0)}
+.mock-browser{
+ width:78%;height:135px;border-radius:12px;
+ background:#fffdf8;box-shadow:0 18px 45px #4e392b30;
+ padding:11px;color:#463e34;transform:rotate(-2deg);transition:.5s;
+}
+.project:hover .mock-browser{transform:rotate(0) scale(1.04)}
+.browser-head{display:flex;gap:4px}
+.browser-head i{width:6px;height:6px;border-radius:50%;background:#c7b9a4}
+.browser-body{height:100px;display:grid;place-content:center;text-align:center;font-family:'Playfair Display'}
+.browser-body strong{font-size:23px}
+.browser-body small{font:8px 'DM Sans';color:#928471;letter-spacing:2px;margin-top:5px}
+.cover-number{position:absolute;right:20px;bottom:10px;font:italic 35px 'Playfair Display';color:#fff9}
+.project-info{padding:22px}
+.project-meta{display:flex;justify-content:space-between;color:var(--gold);font-size:9px;letter-spacing:1px;margin-bottom:12px}
+.project-info h3{font:24px 'Playfair Display';margin-bottom:10px}
+.project-info p{font-size:12px;color:var(--muted);line-height:1.8}
+.project-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}
+.project-actions button,.project-actions a{
+ padding:10px 12px;border-radius:9px;
+ border:1px solid var(--line);background:var(--solid);
+ color:var(--text);font-size:10px;font-weight:700;
+}
+.project-actions button:hover,.project-actions a:hover{background:var(--text);color:var(--bg)}
+
+/* TIMELINE */
+.timeline{border-left:1px solid var(--line);margin:38px 0 0 10px}
+.timeline-item{position:relative;padding:0 0 38px 28px}
+.timeline-item:before{
+ content:"";position:absolute;left:-5px;top:5px;
+ width:9px;height:9px;border-radius:50%;
+ background:var(--gold);box-shadow:0 0 0 5px #aa8e6a20;
+}
+.timeline-item small{font-size:10px;color:var(--gold);font-weight:700}
+.timeline-item h3{font:22px 'Playfair Display';margin:8px 0}
+.timeline-item p{font-size:12px;color:var(--muted);line-height:1.8}
+
+/* GALLERY */
+.gallery-tools{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:28px 0}
+.gallery-grid{columns:3;column-gap:14px}
+.gallery-item{
+ display:block;width:100%;margin-bottom:14px;
+ break-inside:avoid;overflow:hidden;
+ border-radius:18px;position:relative;
+ border:1px solid var(--line);
+ background:var(--solid);cursor:pointer;
+}
+.gallery-item img{width:100%;display:block;transition:transform .5s}
+.gallery-item:hover img{transform:scale(1.05)}
+.gallery-placeholder{
+ aspect-ratio:1;display:grid;place-items:center;
+ background:linear-gradient(140deg,#eadfce,#c5b399);
+ color:#78664d;font:italic 21px 'Playfair Display';
+}
+.gallery-item .photo-label{
+ position:absolute;bottom:0;left:0;right:0;
+ padding:15px 12px;color:white;font-size:11px;
+ background:linear-gradient(transparent,#0008);
+}
+.upload-input{display:none}
+
+/* TERMINAL */
+.terminal{
+ background:#292821;color:#e8e1d4;
+ border-radius:19px;overflow:hidden;
+ box-shadow:var(--shadow);margin-top:30px;
+}
+.terminal-head{
+ background:#35332b;padding:13px 17px;
+ display:flex;justify-content:space-between;align-items:center;
+ font-size:10px;color:#c4bba9;
+}
+.terminal-dots{display:flex;gap:5px}
+.terminal-dots i{width:8px;height:8px;border-radius:50%;background:#c6a889}
+.terminal-body{
+ padding:22px;min-height:280px;
+ font:12px/1.9 'JetBrains Mono',monospace;
+}
+.terminal-output{white-space:pre-wrap;overflow-wrap:anywhere;color:#d8d0bd}
+.terminal-form{display:flex;gap:10px;margin-top:10px}
+.terminal-form span{color:#c8a77b}
+.terminal-form input{
+ flex:1;min-width:0;border:0;outline:0;
+ background:transparent;color:white;
+ font:12px 'JetBrains Mono';
+}
+.terminal-help{font-size:10px;color:#b6aa98;margin-top:18px}
+
+/* MUSIC */
+.music-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:18px;margin-top:32px}
+.music-cover{
+ min-height:280px;display:grid;place-items:center;
+ background:linear-gradient(140deg,#e9ddca,#bba582);
+ border-radius:20px;position:relative;overflow:hidden;
+}
+.music-disc{
+ width:160px;height:160px;border-radius:50%;
+ background:repeating-radial-gradient(circle,#25241f 0 3px,#39372f 4px 6px);
+ display:grid;place-items:center;
+ box-shadow:0 15px 40px #0003;
+}
+.music-disc:after{content:"";width:40px;height:40px;border-radius:50%;background:#d9c4a4;border:6px solid #eee2cf}
+.music-disc.playing{animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.music-info{padding:26px}
+.music-info h3{font:29px 'Playfair Display';margin:12px 0 5px}
+.music-info p{color:var(--muted);font-size:11px}
+.visualizer{height:65px;display:flex;align-items:center;justify-content:center;gap:5px;margin:20px 0}
+.visualizer i{
+ width:5px;height:12px;border-radius:8px;
+ background:var(--gold);transition:height .2s;
+}
+.visualizer.active i{animation:wave .65s ease-in-out infinite alternate}
+.visualizer i:nth-child(2n){animation-delay:.2s}
+.visualizer i:nth-child(3n){animation-delay:.4s}
+@keyframes wave{to{height:55px}}
+.music-controls{display:flex;gap:10px;align-items:center;margin:15px 0}
+.music-controls button{
+ width:42px;height:42px;border-radius:50%;
+ background:var(--solid);border:1px solid var(--line);color:var(--text);
+}
+.music-controls .play{background:var(--text);color:var(--bg)}
+.music-progress{width:100%;accent-color:var(--gold);cursor:pointer}
+.music-time{display:flex;justify-content:space-between;color:var(--muted);font-size:9px;margin-top:8px}
+.music-note{font-size:10px;color:var(--muted);line-height:1.8;margin-top:15px}
+
+/* GUESTBOOK */
+.guest-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:18px;margin-top:30px}
+.guest-form{padding:25px}
+.guest-form h3{font:23px 'Playfair Display';margin-bottom:18px}
+.field{
+ width:100%;padding:13px 14px;margin:7px 0;
+ background:var(--solid);border:1px solid var(--line);
+ color:var(--text);border-radius:10px;outline:none;
+ font-size:12px;
+}
+.field:focus{border-color:var(--gold)}
+textarea.field{min-height:100px;resize:vertical}
+.guest-list{display:grid;gap:12px;align-content:start}
+.guest-entry{padding:19px}
+.guest-entry strong{font:18px 'Playfair Display'}
+.guest-entry p{font-size:12px;color:var(--muted);line-height:1.8;margin-top:8px}
+.guest-entry small{display:block;color:var(--gold);font-size:9px;margin-top:12px}
+.empty{text-align:center;padding:35px;color:var(--muted);font-size:12px}
+
+/* BUSINESS CARD */
+.business-card{
+ padding:35px;max-width:650px;margin:35px auto 0;
+ text-align:center;position:relative;overflow:hidden;
+}
+.business-card:before{
+ content:"";position:absolute;width:250px;height:250px;
+ border-radius:50%;background:#d6c2a044;filter:blur(60px);
+ top:-140px;left:-90px;
+}
+.business-card>*{position:relative}
+.card-avatar{
+ width:90px;height:90px;border-radius:50%;
+ display:grid;place-items:center;margin:0 auto 20px;
+ background:linear-gradient(140deg,#eadbc5,#bba17c);
+ color:white;font:50px 'Playfair Display';
+}
+.business-card h2{font:32px 'Playfair Display'}
+.business-card p{font-size:11px;color:var(--muted);margin-top:8px}
+.business-links{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:22px}
+
+/* SECRET */
+.secret-screen{
+ min-height:380px;display:grid;place-items:center;
+ text-align:center;padding:30px;
+ background:radial-gradient(circle,#b8a68a25,transparent 65%);
+}
+.secret-icon{font-size:50px;color:var(--gold);margin-bottom:20px}
+.secret-screen h2{font:34px 'Playfair Display';margin-bottom:12px}
+.secret-screen p{font-size:12px;color:var(--muted);line-height:1.9}
+.secret-content{display:none}
+.secret-content.unlocked{display:block;animation:pageIn .7s}
+.secret-content .glass{padding:30px;text-align:center;margin-top:20px}
+.secret-content h3{font:28px 'Playfair Display';margin-bottom:12px}
+
+/* CONTACT */
+.contact{padding:55px 25px;text-align:center;margin-top:35px}
+.contact h2{font:clamp(36px,5vw,57px) 'Playfair Display';max-width:650px;margin:22px auto}
+.contact p{max-width:440px;margin:auto;color:var(--muted);font-size:13px;line-height:1.9}
+.contact-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:25px}
+
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:10px}
+.footer-inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* MODAL */
+.modal{
+ position:fixed;inset:0;z-index:500;
+ display:grid;place-items:center;padding:20px;
+ background:#171510aa;backdrop-filter:blur(12px);
+ opacity:0;visibility:hidden;transition:.3s;
+}
+.modal.open{opacity:1;visibility:visible}
+.modal-box{
+ width:min(1050px,100%);height:min(720px,90vh);
+ background:var(--solid);border-radius:20px;overflow:hidden;
+ display:flex;flex-direction:column;
+ transform:translateY(20px);transition:.3s;
+}
+.modal.open .modal-box{transform:translateY(0)}
+.modal-head{padding:13px 17px;display:flex;justify-content:space-between;border-bottom:1px solid var(--line);gap:10px}
+.modal-head button,.modal-head a{
+ border:1px solid var(--line);background:var(--card);
+ color:var(--text);padding:9px;border-radius:8px;font-size:10px;
+}
+.modal-body{position:relative;flex:1;min-height:0}
+.preview-frame{width:100%;height:100%;border:0;background:white}
+.lightbox-image{width:100%;height:100%;object-fit:contain;background:#191816}
+
+
+/* OWNER GALLERY AUTH */
+.owner-box{width:min(440px,100%);height:auto;max-height:90vh;padding:26px;background:var(--solid);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.owner-box h3{font:25px 'Playfair Display';margin:5px 0 9px}
+.owner-box p{font-size:11px;line-height:1.8;color:var(--muted);margin-bottom:17px}
+.owner-box label{display:block;font-size:10px;font-weight:700;margin:12px 0 6px}
+.owner-box input,.owner-box textarea,.owner-box select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);outline:none;font-size:12px}
+.owner-box .owner-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:17px;flex-wrap:wrap}
+.owner-box .owner-close{float:right;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:9px;padding:7px 10px}
+.gallery-item[hidden]{display:none}
+@media(max-width:650px){.gallery-grid{columns:2}}
+
+/* BACK TOP */
+.top-btn{
+ position:fixed;right:22px;bottom:22px;
+ width:43px;height:43px;border-radius:13px;
+ background:var(--card);color:var(--text);
+ border:1px solid var(--line);backdrop-filter:blur(15px);
+ opacity:0;visibility:hidden;transition:.3s;z-index:150;
+}
+.top-btn.show{opacity:1;visibility:visible}
+
+/* TOAST */
+.toast{
+ position:fixed;bottom:25px;left:50%;
+ transform:translate(-50%,20px);
+ background:var(--text);color:var(--bg);
+ padding:12px 19px;border-radius:12px;
+ font-size:11px;opacity:0;visibility:hidden;
+ transition:.3s;z-index:900;white-space:nowrap;
+}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* INTERACTIONS */
+.magnetic{transition:transform .2s ease}
+@media(hover:hover){
+ .magnetic:hover{transform:translateY(-3px)}
+}
+@media(max-width:850px){
+ .nav-links{
+  display:none;position:absolute;top:65px;left:0;right:0;
+  background:var(--solid);border:1px solid var(--line);
+  border-radius:16px;padding:12px;
+  flex-direction:column;align-items:stretch;
+ }
+ .nav-links.open{display:flex}
+ .nav-links a{padding:13px}
+ .menu-btn{display:block}
+ .hero{grid-template-columns:1fr}
+ .hero-art{height:310px}
+ .dashboard{grid-template-columns:1fr}
+ .quote-card{grid-column:auto}
+ .skills-grid{grid-template-columns:repeat(2,1fr)}
+ .music-layout,.guest-layout{grid-template-columns:1fr}
+}
+@media(max-width:550px){
+ .logo{font-size:19px}
+ .hero h1{letter-spacing:-3px}
+ .stats{grid-template-columns:1fr}
+ .about-grid{grid-template-columns:1fr}
+ .skills-grid{grid-template-columns:1fr}
+ .projects{grid-template-columns:1fr}
+ .gallery-grid{columns:2}
+ .quick-stats{grid-template-columns:1fr 1fr}
+ .page{padding-top:120px}
+ .business-card{padding:25px 15px}
+ .clock{font-size:40px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  transition-duration:.01ms!important;
+  scroll-behavior:auto!important;
+ }
+ .reveal{opacity:1;transform:none}
+}
+
+/* LIVE VISITOR ANALYTICS — added without changing the V2 visual system */
+.analytics-wrap{margin-top:28px}
+.analytics-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.analytics-head p{color:var(--muted);font-size:.9rem;margin-top:6px}
+.analytics-live{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:.78rem}
+.analytics-live i{width:7px;height:7px;border-radius:50%;background:#6e9b76;box-shadow:0 0 0 4px #6e9b7620}
+.analytics-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.analytics-card{padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow);backdrop-filter:blur(15px)}
+.analytics-card span{display:block;color:var(--muted);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase}
+.analytics-card strong{display:block;font-size:clamp(1.6rem,3vw,2.25rem);font-weight:600;margin-top:10px;letter-spacing:-.04em}
+.analytics-card small{display:block;color:var(--muted);font-size:.75rem;margin-top:5px}
+.analytics-actions{display:flex;gap:10px;align-items:center;margin-top:15px;flex-wrap:wrap}
+.analytics-owner-btn{border:1px solid var(--line);background:var(--card);color:var(--text);padding:10px 15px;border-radius:999px;cursor:pointer;font:inherit;font-size:.82rem;transition:.2s}
+.analytics-owner-btn:hover{border-color:var(--gold);transform:translateY(-2px)}
+.analytics-modal{position:fixed;inset:0;z-index:1500;background:#1e1b17a8;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(8px)}
+.analytics-modal.open{display:flex}
+.analytics-panel{width:min(900px,100%);max-height:88vh;overflow:auto;padding:clamp(20px,4vw,34px);border:1px solid var(--line);border-radius:26px;background:var(--solid);color:var(--text);box-shadow:0 25px 90px #0003}
+.analytics-panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:22px}
+.analytics-panel-head h2{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,4vw,2.3rem);font-weight:500}
+.analytics-close{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:1.2rem}
+.analytics-table{width:100%;border-collapse:collapse;margin-top:15px;font-size:.88rem}
+.analytics-table th,.analytics-table td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line)}
+.analytics-table th{color:var(--muted);font-weight:500;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em}
+.analytics-note{color:var(--muted);font-size:.78rem;line-height:1.6;margin-top:16px}
+.analytics-login{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.analytics-login input{flex:1;min-width:180px;border:1px solid var(--line);background:var(--card);color:var(--text);padding:12px 14px;border-radius:12px;font:inherit}
+.analytics-login button{border:0;background:var(--text);color:var(--bg);padding:12px 18px;border-radius:12px;cursor:pointer;font:inherit}
+@media(max-width:700px){.analytics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.analytics-card{padding:16px}.analytics-table{font-size:.78rem}}
+
+
+/* SECRET EASTER EGG EFFECTS */
+@keyframes eggFlash{0%,100%{filter:none}35%{filter:sepia(.7) saturate(1.6)}}
+body.egg-flash{animation:eggFlash .65s ease}
+#egg-overlay{
+ position:fixed;inset:0;z-index:1200;display:grid;place-items:center;
+ background:rgba(18,22,18,.94);color:#b7ffbd;padding:24px;
+ font:12px 'JetBrains Mono',monospace;text-align:center;
+ opacity:0;visibility:hidden;transition:.25s;
+}
+#egg-overlay.show{opacity:1;visibility:visible}
+#egg-overlay .egg-card{max-width:560px;width:100%;border:1px solid #5bd47766;
+ padding:28px;border-radius:18px;background:#07120be8;box-shadow:0 0 55px #36ff7440}
+#egg-overlay h2{font-size:clamp(24px,5vw,42px);margin:0 0 14px;color:#a6ffb2}
+#egg-overlay p{line-height:1.9;color:#d0e8d2}
+#egg-overlay button{margin-top:20px;padding:10px 18px;border-radius:9px;
+ border:1px solid #78dc8a;background:#102b18;color:#d8ffe0;cursor:pointer}
+.egg-pigeon{
+ position:fixed;z-index:1100;right:24px;bottom:24px;font-size:42px;
+ pointer-events:none;animation:pigeonPop 2.4s ease forwards;
+ filter:drop-shadow(0 5px 12px #0002)
+}
+@keyframes pigeonPop{
+ 0%{opacity:0;transform:translateY(30px) rotate(-18deg) scale(.5)}
+ 15%,75%{opacity:1;transform:translateY(0) rotate(8deg) scale(1)}
+ 100%{opacity:0;transform:translate(30px,-70px) rotate(25deg) scale(.7)}
+}
+@media(prefers-reduced-motion:reduce){
+ #egg-overlay,.egg-pigeon{animation:none;transition:none}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="ambient one"></div>
+<div class="ambient two"></div>
+<div class="progress" id="progress"></div>
+
+<div class="loader" id="loader">
+ <div>
+  <div class="loader-logo">sempurnakanfann.</div>
+  <div class="loader-line"></div>
+  <p style="text-align:center;color:var(--muted);font-size:9px;letter-spacing:3px">DIGITAL PORTFOLIO</p>
+ </div>
+</div>
+
+<header class="nav">
+ <a href="#home" class="logo">sempurnakanfann<span>.</span></a>
+ <nav class="nav-links" id="navLinks">
+  <a href="#home" data-page="home">Home</a>
+  <a href="#about" data-page="about">About</a>
+  <a href="#skills" data-page="skills">Skills</a>
+  <a href="#projects" data-page="projects">Projects</a>
+  <a href="#journey" data-page="journey">Journey</a>
+  <a href="#gallery" data-page="gallery">Gallery</a>
+  <a href="#more" data-page="more">More</a>
+ </nav>
+ <div class="nav-right">
+  <button class="icon-btn" id="langBtn">BM</button>
+  <button class="icon-btn" id="themeBtn">☾</button>
+  <button class="menu-btn" id="menuBtn">☰</button>
+ </div>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section class="page active" id="home">
+<div class="container">
+
+ <div class="hero">
+  <div class="reveal">
+   <span class="eyebrow" data-i18n="welcome">WELCOME TO MY DIGITAL SPACE</span>
+   <h1 data-i18n-html="heroTitle">Creating<br>things with<br><em>purpose.</em></h1>
+   <p class="hero-copy" data-i18n="heroDesc">
+    Hello, I'm Arfan — a creative developer, programmer and technology enthusiast.
+    I enjoy turning ideas into meaningful digital experiences.
+   </p>
+   <div class="hero-actions">
+    <a href="#projects" class="btn primary magnetic" data-i18n="explore">Explore My Work ↗</a>
+    <a href="#about" class="btn secondary magnetic" data-i18n="discover">Discover More</a>
+   </div>
+   <div class="status"><i></i><span data-i18n="status">Always learning. Always creating.</span></div>
+  </div>
+
+  <div class="hero-art glass reveal">
+   <div class="orbit"></div>
+   <img src="images/profile.jpg" class="profile-img" alt="Arfan profile"
+    onerror="this.style.display='none';document.getElementById('monogram').style.display='grid'">
+   <div class="monogram" id="monogram" style="display:none">A.</div>
+   <div class="art-label"><span>PERSONAL PORTFOLIO</span><span>EST. 2026</span></div>
+  </div>
+ </div>
+
+ <div class="stats">
+  <div class="stat glass reveal"><strong>05+</strong><span data-i18n="statProjects">Digital Projects</span></div>
+  <div class="stat glass reveal"><strong>∞</strong><span data-i18n="statIdeas">Ideas to Explore</span></div>
+  <div class="stat glass reveal"><strong>01</strong><span data-i18n="statMind">Creative Mind</span></div>
+ </div>
+
+ <div style="margin-top:65px">
+  <span class="eyebrow" data-i18n="live">LIVE DASHBOARD</span>
+  <h2 class="heading" data-i18n-html="todayTitle">A little look at<br><em>right now.</em></h2>
+
+  <div class="dashboard">
+   <div class="dash-card glass reveal">
+    <span class="dash-label">LOCAL TIME</span>
+    <div class="clock" id="clock">00:00:00</div>
+    <div class="dash-date" id="date">Loading date...</div>
+    <div class="dash-bottom">
+     <span class="tag">📍 Malaysia (MYT)</span>
+     <span class="tag" id="dayLabel">--</span>
+    </div>
+   </div>
+   <div class="quick-stats">
+    <div class="quick-stat glass reveal"><strong id="projectCount">05</strong><span>Projects</span></div>
+    <div class="quick-stat glass reveal"><strong>∞</strong><span>Possibilities</span></div>
+    <div class="quick-stat glass reveal"><strong id="yearLabel">2026</strong><span>Current Year</span></div>
+    <div class="quick-stat glass reveal"><strong>100%</strong><span>Curiosity</span></div>
+   </div>
+   <div class="quote-card glass reveal" id="dailyQuote">
+    "Great things are built one small step at a time."
+   </div>
+
+  <div class="analytics-wrap reveal" id="visitorAnalytics">
+   <div class="analytics-head">
+    <div>
+     <span class="eyebrow">VISITOR ANALYTICS</span>
+     <h3 style="font-family:'Playfair Display',serif;font-size:1.65rem;font-weight:500;margin-top:5px">A little activity around here.</h3>
+     <p>Live website statistics · refreshed every 10 seconds</p>
+    </div>
+    <span class="analytics-live"><i></i> Live overview</span>
+   </div>
+   <div class="analytics-grid">
+    <div class="analytics-card"><span>Total visitors</span><strong id="anTotal">—</strong><small>Unique browsers</small></div>
+    <div class="analytics-card"><span>Active now</span><strong id="anActive">—</strong><small>Active in the last 5 minutes</small></div>
+    <div class="analytics-card"><span>Today</span><strong id="anToday">—</strong><small>Unique visitors today</small></div>
+    <div class="analytics-card"><span>Page views</span><strong id="anViews">—</strong><small>Total tracked page views</small></div>
+   </div>
+   <div class="analytics-actions">
+    <button class="analytics-owner-btn" id="openAnalyticsOwner">Owner analytics ↗</button>
+    <span class="analytics-note" id="analyticsUpdated">Waiting for analytics data…</span>
+   </div>
+  </div>
+
+  </div>
+ </div>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+<section class="page" id="about">
+<div class="container">
+ <span class="eyebrow" data-i18n="aboutEyebrow">GET TO KNOW ME</span>
+ <h2 class="heading" data-i18n-html="aboutTitle">A little about <em>myself.</em></h2>
+ <p class="desc" data-i18n="aboutDesc">Every creation begins with curiosity.</p>
+
+ <div class="about-grid">
+  <div class="about-card glass reveal">
+   <h3 data-i18n="hello">Hello, I'm Arfan.</h3>
+   <p data-i18n="aboutText">
+    I'm someone who enjoys exploring technology, programming and creative problem-solving.
+    From building websites to experimenting with electronics and robotics,
+    I love learning how things work and creating something useful from an idea.
+    <br><br>
+    I believe every project is an opportunity to learn and improve.
+   </p>
+  </div>
+  <div class="about-card glass reveal">
+   <h3 data-i18n="personal">Personal Details</h3>
+   <div class="info"><span>Name</span><span>Arfan</span></div>
+   <div class="info"><span>Username</span><span>sempurnakanfann</span></div>
+   <div class="info"><span>Interests</span><span>Technology</span></div>
+   <div class="info"><span>Focus</span><span>Development</span></div>
+   <div class="info"><span>Mindset</span><span>Never Stop Learning</span></div>
+  </div>
+  <div class="about-card glass reveal">
+   <h3>My Philosophy</h3>
+   <p>"Don't just imagine what could exist. Learn, experiment and build it."</p>
+  </div>
+  <div class="about-card glass reveal">
+   <h3>Things I Enjoy</h3>
+   <div class="tags">
+    <span class="tag">Web Development</span><span class="tag">Programming</span>
+    <span class="tag">Robotics</span><span class="tag">Arduino</span>
+    <span class="tag">UI/UX Design</span><span class="tag">Creative Ideas</span>
+   </div>
+  </div>
+ </div>
+</div>
+</section>
+
+<!-- SKILLS -->
+<section class="page" id="skills">
+<div class="container">
+ <span class="eyebrow">WHAT I WORK WITH</span>
+ <h2 class="heading">Skills & <em>expertise.</em></h2>
+ <p class="desc">Technologies and tools I explore throughout my development journey.</p>
+
+ <div class="skills-grid">
+  <div class="skill glass reveal"><div class="symbol">⌘</div><h3>Web Development</h3><p>Building responsive and interactive websites.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div></div>
+  <div class="skill glass reveal"><div class="symbol">⌨</div><h3>Programming</h3><p>Exploring programming logic and software development.</p><div class="tags"><span class="tag">C++</span><span class="tag">Python</span></div></div>
+  <div class="skill glass reveal"><div class="symbol">⚙</div><h3>Robotics & IoT</h3><p>Experimenting with microcontrollers and smart systems.</p><div class="tags"><span class="tag">Arduino</span><span class="tag">ESP32</span><span class="tag">Sensors</span></div></div>
+  <div class="skill glass reveal"><div class="symbol">✧</div><h3>UI / UX Design</h3><p>Creating interfaces with attention to aesthetics and usability.</p><div class="tags"><span class="tag">Canva</span><span class="tag">Prototyping</span></div></div>
+  <div class="skill glass reveal"><div class="symbol">◈</div><h3>Creative Thinking</h3><p>Turning ideas into practical and interesting projects.</p><div class="tags"><span class="tag">Innovation</span><span class="tag">Problem Solving</span></div></div>
+  <div class="skill glass reveal"><div class="symbol">↗</div><h3>Continuous Learning</h3><p>Always discovering new tools and technologies.</p><div class="tags"><span class="tag">Research</span><span class="tag">Experimentation</span></div></div>
+ </div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section class="page" id="projects">
+<div class="container">
+ <span class="eyebrow">MY DIGITAL CREATIONS</span>
+ <h2 class="heading">Things I've <em>created.</em></h2>
+ <p class="desc">A collection of ideas, experiments and digital projects.</p>
+
+ <div class="filters">
+  <button class="filter active" data-filter="all">All Projects</button>
+  <button class="filter" data-filter="web">Web Application</button>
+  <button class="filter" data-filter="tool">Developer Tools</button>
+  <button class="filter" data-filter="creative">Creative</button>
+ </div>
+
+ <div class="projects">
+
+  <article class="project glass reveal" data-category="web" data-name="Kapsul Masa" data-url="https://arfan167.github.io/timecapsule/">
+   <div class="project-cover"><div class="mock-browser"><div class="browser-head"><i></i><i></i><i></i></div><div class="browser-body"><strong>Kapsul Masa.</strong><small>MEMORIES ACROSS TIME</small></div></div><span class="cover-number">01</span></div>
+   <div class="project-info"><div class="project-meta"><span>WEB APPLICATION</span><span>01 / 05</span></div><h3>Kapsul Masa</h3><p>A digital time capsule designed to preserve messages, photographs and meaningful memories for the future.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div><div class="project-actions"><button class="preview-btn">Preview ↗</button><a href="https://arfan167.github.io/timecapsule/" target="_blank" rel="noopener">Visit Website ↗</a></div></div>
+  </article>
+
+  <article class="project glass reveal" data-category="creative" data-name="Ruang Kata" data-url="https://arfan167.github.io/quotes/">
+   <div class="project-cover cover-2"><div class="mock-browser"><div class="browser-head"><i></i><i></i><i></i></div><div class="browser-body"><strong>Ruang Kata.</strong><small>YOUR WORDS, YOUR SPACE</small></div></div><span class="cover-number">02</span></div>
+   <div class="project-info"><div class="project-meta"><span>CREATIVE WEB</span><span>02 / 05</span></div><h3>Ruang Kata</h3><p>An anonymous quote wall where people can share meaningful thoughts and expressions.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div><div class="project-actions"><button class="preview-btn">Preview ↗</button><a href="https://arfan167.github.io/quotes/" target="_blank" rel="noopener">Visit Website ↗</a></div></div>
+  </article>
+
+  <article class="project glass reveal" data-category="tool" data-name="3D Model Studio" data-url="https://arfan167.github.io/new3d/">
+   <div class="project-cover cover-3"><div class="mock-browser"><div class="browser-head"><i></i><i></i><i></i></div><div class="browser-body"><strong>3D Studio.</strong><small>CREATE · VIEW · CUSTOMIZE</small></div></div><span class="cover-number">03</span></div>
+   <div class="project-info"><div class="project-meta"><span>3D DEVELOPMENT</span><span>03 / 05</span></div><h3>3D Model Studio</h3><p>A browser-based 3D model viewer for exploring and customizing GLB, GLTF and STL assets.</p><div class="tags"><span class="tag">HTML</span><span class="tag">JavaScript</span><span class="tag">Three.js</span></div><div class="project-actions"><button class="preview-btn">Preview ↗</button><a href="https://arfan167.github.io/new3d/" target="_blank" rel="noopener">Visit Website ↗</a></div></div>
+  </article>
+
+  <article class="project glass reveal" data-category="web" data-name="Pomodoro Timer" data-url="https://arfan167.github.io/pomodorotimeronline/">
+   <div class="project-cover cover-4"><div class="mock-browser"><div class="browser-head"><i></i><i></i><i></i></div><div class="browser-body"><strong>25:00</strong><small>FOCUS ON WHAT MATTERS</small></div></div><span class="cover-number">04</span></div>
+   <div class="project-info"><div class="project-meta"><span>PRODUCTIVITY</span><span>04 / 05</span></div><h3>Pomodoro Timer</h3><p>A productivity timer designed to help users organize focus sessions and breaks.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div><div class="project-actions"><button class="preview-btn">Preview ↗</button><a href="https://arfan167.github.io/pomodorotimeronline/" target="_blank" rel="noopener">Visit Website ↗</a></div></div>
+  </article>
+
+  <article class="project glass reveal" data-category="tool" data-name="HTML Viewer" data-url="https://arfan167.github.io/htmlviewerfree/">
+   <div class="project-cover cover-5"><div class="mock-browser"><div class="browser-head"><i></i><i></i><i></i></div><div class="browser-body"><strong>&lt;/&gt;</strong><small>WRITE · VIEW · EXPLORE</small></div></div><span class="cover-number">05</span></div>
+   <div class="project-info"><div class="project-meta"><span>DEVELOPER TOOL</span><span>05 / 05</span></div><h3>HTML Viewer</h3><p>A simple browser-based tool for viewing and experimenting with HTML content.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div><div class="project-actions"><button class="preview-btn">Preview ↗</button><a href="https://arfan167.github.io/htmlviewerfree/" target="_blank" rel="noopener">Visit Website ↗</a></div></div>
+  </article>
+
+ </div>
+</div>
+</section>
+
+<!-- JOURNEY -->
+<section class="page" id="journey">
+<div class="container">
+ <span class="eyebrow">MY DEVELOPMENT STORY</span>
+ <h2 class="heading">The journey <em>so far.</em></h2>
+ <p class="desc">Every small step contributes to a bigger picture.</p>
+
+ <div class="timeline">
+  <div class="timeline-item reveal"><small>BEGINNING</small><h3>Curiosity Starts</h3><p>Discovering programming, technology and the excitement of building something from scratch.</p></div>
+  <div class="timeline-item reveal"><small>EXPLORATION</small><h3>Learning to Code</h3><p>Exploring HTML, CSS, JavaScript, C++ and Python.</p></div>
+  <div class="timeline-item reveal"><small>EXPERIMENTATION</small><h3>Robotics & Electronics</h3><p>Working with Arduino, ESP32, sensors and microcontroller projects.</p></div>
+  <div class="timeline-item reveal"><small>CREATION</small><h3>Building Web Applications</h3><p>Turning ideas into useful browser-based tools and experiences.</p></div>
+  <div class="timeline-item reveal"><small>2026 — ONGOING</small><h3>Becoming Better</h3><p>Continuously experimenting, improving and discovering new possibilities.</p></div>
+ </div>
+ <p class="desc" style="margin-top:15px">*Timeline is editable. Add your real dates and achievements as you progress.</p>
+</div>
+</section>
+
+<!-- GALLERY -->
+<section class="page" id="gallery">
+<div class="container">
+ <span class="eyebrow">A VISUAL COLLECTION</span>
+ <h2 class="heading">Moments & <em>memories.</em></h2>
+ <p class="desc">A collection of experiences, projects and creative moments.</p>
+
+ <div class="gallery-tools">
+  <div class="tags" style="margin:0">
+   <button class="filter active" data-gallery-filter="all">All</button>
+   <button class="filter" data-gallery-filter="projects">Projects</button>
+   <button class="filter" data-gallery-filter="moments">Moments</button>
+  </div>
+  <button class="btn secondary magnetic" id="ownerGalleryBtn" type="button">＋ Add Photos</button>
+ </div>
+
+ <div class="gallery-grid" id="galleryGrid">
+  <div class="gallery-item" data-gallery="projects"><div class="gallery-placeholder">Loading memories ✦</div></div>
+ </div>
+ <p class="desc" style="margin-top:18px;font-size:10px">A personal collection curated by the portfolio owner.</p>
+</div>
+</section>
+
+<!-- MORE -->
+<section class="page" id="more">
+<div class="container">
+ <span class="eyebrow">EXPLORE MORE</span>
+ <h2 class="heading">A little something <em>extra.</em></h2>
+ <p class="desc">Tools, music, messages and a few hidden surprises.</p>
+
+ <!-- TERMINAL -->
+ <div style="margin-top:35px">
+  <span class="eyebrow">01 / INTERACTIVE TERMINAL</span>
+  <h2 class="heading" style="font-size:34px">Developer <em>console.</em></h2>
+
+  <div class="terminal">
+   <div class="terminal-head">
+    <div class="terminal-dots"><i></i><i></i><i></i></div>
+    <span>arfan@portfolio:~</span>
+    <span>WEB TERMINAL</span>
+   </div>
+   <div class="terminal-body">
+    <div class="terminal-output" id="terminalOutput">Welcome to sempurnakanfann terminal.
+Type "help" to see available commands.
+
+</div>
+    <form class="terminal-form" id="terminalForm">
+     <span>arfan@portfolio:~$</span>
+     <input id="terminalInput" autocomplete="off" placeholder="Type a command...">
+    </form>
+    <div class="terminal-help">Try: help / about / skills / projects / contact / date / clear / secret</div>
+   </div>
+  </div>
+ </div>
+
+ <!-- MUSIC -->
+ <div style="margin-top:65px">
+  <span class="eyebrow">02 / MUSIC PLAYER</span>
+  <h2 class="heading" style="font-size:34px">A little <em>soundtrack.</em></h2>
+
+  <div class="music-layout">
+   <div class="music-cover glass">
+    <div class="music-disc" id="musicDisc"></div>
+   </div>
+   <div class="music-info glass">
+    <span class="eyebrow">NOW PLAYING</span>
+    <h3 id="songTitle">Your soundtrack</h3>
+    <p id="songArtist">Add your own music file</p>
+
+    <div class="visualizer" id="visualizer">
+     <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+
+    <div class="music-controls">
+     <button id="prevSong">Ⅱ</button>
+     <button class="play" id="playSong">▶</button>
+     <button id="nextSong">↻</button>
+    </div>
+
+    <input type="range" id="musicProgress" class="music-progress" min="0" max="100" value="0">
+    <div class="music-time"><span id="currentTime">0:00</span><span id="duration">0:00</span></div>
+
+    <div class="music-note">
+     Add your own royalty-free or original audio files inside the music folder.
+     <br>
+     <label for="musicUpload" class="btn secondary" style="margin-top:12px">＋ Choose Music</label>
+     <input type="file" id="musicUpload" accept="audio/*" class="upload-input">
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <!-- GUESTBOOK -->
+ <div style="margin-top:65px">
+  <span class="eyebrow">03 / GUESTBOOK</span>
+  <h2 class="heading" style="font-size:34px">Leave a little <em>message.</em></h2>
+
+  <div class="guest-layout">
+   <form class="guest-form glass" id="guestForm">
+    <h3>Sign the Guestbook ♡</h3>
+    <input class="field" id="guestName" maxlength="35" placeholder="Your name" required>
+    <textarea class="field" id="guestMessage" maxlength="250" placeholder="Write something nice..." required></textarea>
+    <button class="btn primary" type="submit" style="width:100%;margin-top:10px">Post Message ↗</button>
+    <p class="desc" style="font-size:10px;margin-top:13px">Messages are shared instantly with visitors through the online guestbook.</p>
+   </form>
+
+   <div class="guest-list" id="guestList"></div>
+  </div>
+ </div>
+
+ <!-- BUSINESS CARD -->
+ <div style="margin-top:65px">
+  <span class="eyebrow">04 / DIGITAL BUSINESS CARD</span>
+  <h2 class="heading" style="font-size:34px">Let's <em>connect.</em></h2>
+
+  <div class="business-card glass">
+   <div class="card-avatar">A.</div>
+   <h2>sempurnakanfann.</h2>
+   <p>Creative Developer · Programmer · Technology Enthusiast</p>
+   <p style="margin-top:15px">Building ideas into digital experiences.</p>
+
+   <div class="business-links">
+    <a href="https://github.com/sempurnakanfann" target="_blank" class="btn secondary">GitHub ↗</a>
+    <a href="#projects" class="btn secondary">My Projects ↗</a>
+    <button class="btn primary" id="downloadPNG">Download PNG ↓</button>
+   </div>
+  </div>
+ </div>
+
+ <!-- SECRET ROOM -->
+ <div style="margin-top:65px">
+  <span class="eyebrow">05 / SECRET ROOM</span>
+  <h2 class="heading" style="font-size:34px">Something <em>hidden.</em></h2>
+
+  <div class="secret-screen glass" id="secretScreen">
+   <div>
+    <div class="secret-icon">✧</div>
+    <h2>A little secret awaits.</h2>
+    <p>Some things are better discovered.<br>Enter the secret passphrase to unlock this room.</p>
+    <form id="secretForm" style="display:flex;gap:8px;max-width:350px;margin:20px auto 0">
+     <input class="field" id="secretInput" placeholder="Enter passphrase..." required>
+     <button class="btn primary">Unlock</button>
+    </form>
+    <p style="font-size:9px;margin-top:12px">Hint: The name of this portfolio.</p>
+   </div>
+  </div>
+
+  <div class="secret-content" id="secretContent">
+   <div class="glass">
+    <div class="secret-icon">♡</div>
+    <h3>You found the secret room!</h3>
+    <p class="desc" style="margin:auto">
+     Behind every project is a story.
+     Behind every error is a lesson.
+     Behind every idea is a possibility.
+     <br><br>
+     Thank you for exploring my little corner of the internet.
+     <br><br>
+     Keep learning. Keep creating. Keep becoming.
+    </p>
+    <p style="font:italic 20px 'Playfair Display';color:var(--gold);margin-top:22px">— sempurnakanfann.</p>
+   </div>
+  </div>
+ </div>
+
+ <!-- CONTACT -->
+ <div style="margin-top:65px">
+  <span class="eyebrow">06 / CONTACT</span>
+  <div class="contact glass reveal">
+   <h2>Have an idea? Let's make it <em>happen.</em></h2>
+   <p>Whether it's a creative idea, a project collaboration or simply a conversation about technology, let's connect.</p>
+   <div class="contact-actions">
+    <a class="btn primary" href="https://github.com/sempurnakanfann" target="_blank">GitHub ↗</a>
+    <a class="btn secondary" href="mailto:m-11308723@moe-dl.edu.my">Email Me ↗</a>
+   </div>
+  </div>
+ </div>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+ <div class="container footer-inner">
+  <span>© 2026 sempurnakanfann. All rights reserved.</span>
+  <span>Made with curiosity & a little creativity ♡</span>
+ </div>
+</footer>
+
+<button class="top-btn" id="topBtn">↑</button>
+<div class="toast" id="toast"></div>
+
+<!-- PREVIEW MODAL -->
+<div class="modal" id="previewModal">
+ <div class="modal-box">
+  <div class="modal-head">
+   <strong id="modalTitle" style="font:19px 'Playfair Display'">Project Preview</strong>
+   <div style="display:flex;gap:7px">
+    <a id="modalExternal" href="#" target="_blank">Open ↗</a>
+    <button id="closeModal">✕</button>
+   </div>
+  </div>
+  <div class="modal-body">
+   <iframe id="previewFrame" class="preview-frame" title="Project preview"></iframe>
+  </div>
+ </div>
+</div>
+
+<div class="modal" id="imageModal">
+ <div class="modal-box">
+  <div class="modal-head">
+   <strong>Gallery</strong>
+   <button id="closeImage">✕</button>
+  </div>
+  <div class="modal-body">
+   <img id="lightboxImage" class="lightbox-image" alt="Gallery image">
+  </div>
+ </div>
+</div>
+
+
+<!-- OWNER-ONLY GALLERY -->
+<div class="modal" id="ownerLoginModal" aria-hidden="true">
+ <div class="owner-box">
+  <button class="owner-close" type="button" data-close-owner="ownerLoginModal">✕</button>
+  <span class="eyebrow">PRIVATE ACCESS</span>
+  <h3>Owner authentication.</h3>
+  <p>Only the portfolio owner can add photos to this gallery.</p>
+  <label for="ownerPassword">Gallery password</label>
+  <input id="ownerPassword" type="password" autocomplete="current-password" placeholder="Enter your password">
+  <div class="owner-actions"><button class="btn secondary" type="button" data-close-owner="ownerLoginModal">Cancel</button><button class="btn primary" id="ownerLoginSubmit" type="button">Unlock ↗</button></div>
+ </div>
+</div>
+
+<div class="modal" id="ownerUploadModal" aria-hidden="true">
+ <div class="owner-box">
+  <button class="owner-close" type="button" data-close-owner="ownerUploadModal">✕</button>
+  <span class="eyebrow">OWNER GALLERY</span>
+  <h3>Add a memory.</h3>
+  <p>Choose a photo and publish it to your Google Drive gallery.</p>
+  <label for="ownerImage">Select image (JPG, PNG or WEBP · max 4 MB)</label>
+  <input id="ownerImage" type="file" accept="image/jpeg,image/png,image/webp">
+  <label for="ownerImageTitle">Photo title</label>
+  <input id="ownerImageTitle" maxlength="70" placeholder="A special moment">
+  <label for="ownerImageCategory">Category</label>
+  <select id="ownerImageCategory"><option value="projects">Projects</option><option value="moments">Moments</option></select>
+  <label for="ownerImageCaption">Caption (optional)</label>
+  <textarea id="ownerImageCaption" rows="3" maxlength="300" placeholder="Write a short caption..."></textarea>
+  <div class="owner-actions"><button class="btn secondary" type="button" data-close-owner="ownerUploadModal">Cancel</button><button class="btn primary" id="ownerUploadSubmit" type="button">Publish photo ↗</button></div>
+ </div>
+</div>
+
+<audio id="audioPlayer" preload="metadata"></audio>
+
+<script>
+/* =====================================
+   HELPERS
+===================================== */
+const $=s=>document.querySelector(s);
+const $$=s=>document.querySelectorAll(s);
+
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let toastTimer;
+let currentLanguage='en';
+
+/* =====================================
+   LOADER
+===================================== */
+window.addEventListener('load',()=>{
+ setTimeout(()=>$('#loader').classList.add('hide'),450);
+});
+setTimeout(()=>$('#loader').classList.add('hide'),3000);
+
+/* =====================================
+   TRANSLATION
+===================================== */
+const translations={
+ en:{
+  welcome:"WELCOME TO MY DIGITAL SPACE",
+  heroTitle:"Creating<br>things with<br><em>purpose.</em>",
+  heroDesc:"Hello, I'm Arfan — a creative developer, programmer and technology enthusiast. I enjoy turning ideas into meaningful digital experiences.",
+  explore:"Explore My Work ↗",
+  discover:"Discover More",
+  status:"Always learning. Always creating.",
+  statProjects:"Digital Projects",
+  statIdeas:"Ideas to Explore",
+  statMind:"Creative Mind",
+  live:"LIVE DASHBOARD",
+  todayTitle:"A little look at<br><em>right now.</em>",
+  aboutEyebrow:"GET TO KNOW ME",
+  aboutTitle:"A little about <em>myself.</em>",
+  aboutDesc:"Every creation begins with curiosity.",
+  hello:"Hello, I'm Arfan.",
+  personal:"Personal Details",
+  aboutText:"I'm someone who enjoys exploring technology, programming and creative problem-solving. From building websites to experimenting with electronics and robotics, I love learning how things work and creating something useful from an idea. I believe every project is an opportunity to learn and improve."
+ },
+ bm:{
+  welcome:"SELAMAT DATANG KE RUANG DIGITAL SAYA",
+  heroTitle:"Mencipta<br>sesuatu dengan<br><em>tujuan.</em>",
+  heroDesc:"Hai, saya Arfan — seorang pembangun kreatif, pengatur cara dan peminat teknologi. Saya suka mengubah idea menjadi pengalaman digital yang bermakna.",
+  explore:"Lihat Projek Saya ↗",
+  discover:"Kenali Saya",
+  status:"Sentiasa belajar. Sentiasa berkarya.",
+  statProjects:"Projek Digital",
+  statIdeas:"Idea Untuk Diteroka",
+  statMind:"Minda Kreatif",
+  live:"PAPAN PEMUKA LANGSUNG",
+  todayTitle:"Sekilas pandang<br><em>masa sekarang.</em>",
+  aboutEyebrow:"KENALI SAYA",
+  aboutTitle:"Sedikit tentang <em>diri saya.</em>",
+  aboutDesc:"Setiap ciptaan bermula dengan rasa ingin tahu.",
+  hello:"Hai, saya Arfan.",
+  personal:"Maklumat Peribadi",
+  aboutText:"Saya seorang yang suka meneroka teknologi, pengaturcaraan dan penyelesaian masalah secara kreatif. Daripada membina laman web hingga bereksperimen dengan elektronik dan robotik, saya suka memahami cara sesuatu berfungsi dan menghasilkan sesuatu yang berguna daripada idea. Setiap projek ialah peluang untuk belajar dan memperbaiki diri."
+ }
+};
+
+function setLanguage(lang){
+ currentLanguage=lang;
+ document.documentElement.lang=lang;
+ $('#langBtn').textContent=lang==='en'?'BM':'EN';
+
+ $$('[data-i18n]').forEach(el=>{
+  const key=el.dataset.i18n;
+  if(translations[lang][key])el.textContent=translations[lang][key];
+ });
+
+ $$('[data-i18n-html]').forEach(el=>{
+  const key=el.dataset.i18nHtml;
+  if(translations[lang][key])el.innerHTML=translations[lang][key];
+ });
+}
+$('#langBtn').addEventListener('click',()=>{
+ setLanguage(currentLanguage==='en'?'bm':'en');
+});
+
+/* =====================================
+   DARK MODE
+===================================== */
+$('#themeBtn').addEventListener('click',()=>{
+ document.body.classList.toggle('dark');
+ $('#themeBtn').textContent=document.body.classList.contains('dark')?'☀':'☾';
+});
+
+/* =====================================
+   TOAST
+===================================== */
+function notify(message){
+ const el=$('#toast');
+ el.textContent=message;
+ el.classList.add('show');
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>el.classList.remove('show'),2600);
+}
+
+/* =====================================
+   NAVIGATION
+===================================== */
+function navigate(){
+ let id=location.hash.slice(1)||'home';
+ if(!$('#'+CSS.escape(id))?.classList.contains('page')){
+  id='home';
+  history.replaceState(null,'','#home');
+ }
+
+ $$('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+ $$('.nav-links a').forEach(a=>a.classList.toggle('active',a.dataset.page===id));
+
+ $('#navLinks').classList.remove('open');
+
+ window.scrollTo({top:0,behavior:reduced?'instant':'smooth'});
+ observeReveals();
+
+ // Ensure content is visible immediately, including on the first visit to Home.
+ requestAnimationFrame(()=>{
+  const activePage=$('.page.active');
+  if(!activePage)return;
+  activePage.querySelectorAll('.reveal').forEach(el=>{
+   el.classList.add('show');
+   if(observer)observer.unobserve(el);
+  });
+ });
+}
+
+window.addEventListener('hashchange',navigate);
+
+$('#menuBtn').addEventListener('click',()=>{
+ $('#navLinks').classList.toggle('open');
+});
+
+/* =====================================
+   REVEAL
+===================================== */
+let observer;
+
+if('IntersectionObserver' in window && !reduced){
+ observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    entry.target.classList.add('show');
+    observer.unobserve(entry.target);
+   }
+  });
+ },{threshold:.04,rootMargin:'0px 0px -20px 0px'});
+}
+
+function observeReveals(){
+ const active=$('.page.active');
+ if(!active)return;
+
+ active.querySelectorAll('.reveal').forEach(el=>{
+  if(el.classList.contains('show'))return;
+
+  if(!observer){
+   el.classList.add('show');
+   return;
+  }
+
+  observer.observe(el);
+
+  setTimeout(()=>{
+   if(!el.classList.contains('show')){
+    el.classList.add('show');
+    observer.unobserve(el);
+   }
+  },1600);
+ });
+}
+
+/* =====================================
+   DASHBOARD CLOCK
+===================================== */
+function updateClock(){
+ const now=new Date();
+ const options={timeZone:'Asia/Kuala_Lumpur'};
+
+ $('#clock').textContent=new Intl.DateTimeFormat('en-GB',{
+  ...options,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false
+ }).format(now);
+
+ $('#date').textContent=new Intl.DateTimeFormat(
+  currentLanguage==='bm'?'ms-MY':'en-US',
+  {...options,weekday:'long',day:'numeric',month:'long',year:'numeric'}
+ ).format(now);
+
+ $('#dayLabel').textContent=new Intl.DateTimeFormat('en-US',{
+  ...options,weekday:'long'
+ }).format(now);
+
+ $('#yearLabel').textContent=new Intl.DateTimeFormat('en-US',{
+  ...options,year:'numeric'
+ }).format(now);
+}
+updateClock();
+setInterval(updateClock,1000);
+
+/* =====================================
+   PROJECT FILTER
+===================================== */
+$$('[data-filter]').forEach(button=>{
+ button.addEventListener('click',()=>{
+  $$('[data-filter]').forEach(b=>b.classList.remove('active'));
+  button.classList.add('active');
+
+  const filter=button.dataset.filter;
+
+  $$('.project').forEach(card=>{
+   card.hidden=filter!=='all'&&card.dataset.category!==filter;
+  });
+ });
+});
+
+/* =====================================
+   PROJECT PREVIEW
+===================================== */
+$$('.preview-btn').forEach(button=>{
+ button.addEventListener('click',()=>{
+  const projectName=button.closest('.project')?.dataset.name||'Project';
+  if(typeof sfTrack==='function')sfTrack('project',projectName);
+  const card=button.closest('.project');
+  $('#modalTitle').textContent=card.dataset.name;
+  $('#modalExternal').href=card.dataset.url;
+  $('#previewFrame').src=card.dataset.url;
+  $('#previewModal').classList.add('open');
+  document.body.style.overflow='hidden';
+ });
+});
+
+function closePreview(){
+ $('#previewModal').classList.remove('open');
+ $('#previewFrame').src='about:blank';
+ document.body.style.overflow='';
+}
+$('#closeModal').addEventListener('click',closePreview);
+$('#previewModal').addEventListener('click',e=>{
+ if(e.target.id==='previewModal')closePreview();
+});
+
+
+$$('.project a').forEach(link=>link.addEventListener('click',()=>{
+ const card=link.closest('.project');
+ if(card&&typeof sfTrack==='function')sfTrack('project',card.dataset.name||'Project');
+}));
+
+/* =====================================
+   GALLERY FILTER + GOOGLE DRIVE OWNER UPLOAD
+===================================== */
+const API_URL='https://script.google.com/macros/s/AKfycbwf1j08ZS-ezpqmHRp1ykcZ88GtO5tSxBdLKLjw10xdez3rezqq-Qoqd7X-DDw4qTmSlA/exec';
+let ownerToken=sessionStorage.getItem('sf_owner_token')||'';
+let cloudGallery=[];
+let galleryFilter='all';
+
+function openOwnerLogin(){
+ if(ownerToken){openOwnerModal('ownerUploadModal');return;}
+ openOwnerModal('ownerLoginModal');
+}
+function openOwnerModal(id){$("#"+id).classList.add('open');}
+function closeOwnerModal(id){$("#"+id).classList.remove('open');}
+$$('[data-close-owner]').forEach(button=>button.addEventListener('click',()=>closeOwnerModal(button.dataset.closeOwner)));
+$('#ownerGalleryBtn').addEventListener('click',openOwnerLogin);
+$('#ownerPassword').addEventListener('keydown',e=>{if(e.key==='Enter')ownerLogin();});
+$('#ownerLoginSubmit').addEventListener('click',ownerLogin);
+
+async function apiPost(payload){
+ const response=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+ return response.json();
+}
+async function apiGet(action){
+ const response=await fetch(API_URL+'?action='+encodeURIComponent(action));
+ return response.json();
+}
+async function ownerLogin(){
+ const password=$('#ownerPassword').value;
+ if(!password){notify('Please enter your gallery password.');return;}
+ const button=$('#ownerLoginSubmit');button.disabled=true;button.textContent='Checking...';
+ try{
+  const result=await apiPost({action:'login',password});
+  if(!result.success)throw new Error(result.message||'Incorrect password.');
+  ownerToken=result.token;sessionStorage.setItem('sf_owner_token',ownerToken);
+  $('#ownerPassword').value='';closeOwnerModal('ownerLoginModal');openOwnerModal('ownerUploadModal');
+  notify('Gallery unlocked.');
+ }catch(error){notify(error.message||'Unable to connect to gallery service.');}
+ finally{button.disabled=false;button.textContent='Unlock ↗';}
+}
+
+function renderCloudGallery(){
+ const grid=$('#galleryGrid');grid.replaceChildren();
+ const items=cloudGallery.filter(item=>galleryFilter==='all'||item.category===galleryFilter);
+ if(!items.length){const empty=document.createElement('div');empty.className='gallery-placeholder';empty.textContent='No memories here yet ✦';grid.append(empty);return;}
+ items.forEach(item=>{
+  const card=document.createElement('div');card.className='gallery-item';card.dataset.gallery=item.category;
+  const img=document.createElement('img');img.src=item.imageUrl;img.alt=item.title||'Gallery photo';img.loading='lazy';
+  const label=document.createElement('div');label.className='photo-label';label.textContent=item.title||'A memory';
+  card.append(img,label);
+  card.addEventListener('click',()=>{$('#lightboxImage').src=item.imageUrl;$('#imageModal').classList.add('open');document.body.style.overflow='hidden';});
+  grid.append(card);
+ });
+}
+async function loadCloudGallery(){
+ try{const result=await apiGet('gallery');if(!result.success)throw new Error();cloudGallery=result.items||[];renderCloudGallery();}
+ catch(error){const grid=$('#galleryGrid');grid.innerHTML='';const msg=document.createElement('div');msg.className='empty';msg.textContent='Gallery is temporarily unavailable. Check the Apps Script URL and deployment.';grid.append(msg);}
+}
+
+$$('[data-gallery-filter]').forEach(button=>button.addEventListener('click',()=>{
+ $$('[data-gallery-filter]').forEach(b=>b.classList.remove('active'));button.classList.add('active');galleryFilter=button.dataset.galleryFilter;renderCloudGallery();
+}));
+$('#ownerUploadSubmit').addEventListener('click',uploadCloudPhoto);
+async function uploadCloudPhoto(){
+ const file=$('#ownerImage').files[0],title=$('#ownerImageTitle').value.trim();
+ if(!file||!title){notify('Choose an image and enter its title.');return;}
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type)){notify('Use JPG, PNG or WEBP.');return;}
+ if(file.size>4*1024*1024){notify('Image must be 4 MB or smaller.');return;}
+ const button=$('#ownerUploadSubmit');button.disabled=true;button.textContent='Uploading...';
+ try{
+  const base64=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result.split(',')[1]);reader.onerror=reject;reader.readAsDataURL(file);});
+  const result=await apiPost({action:'upload',token:ownerToken,title,category:$('#ownerImageCategory').value,caption:$('#ownerImageCaption').value,mimeType:file.type,base64});
+  if(!result.success){if(result.code==='UNAUTHORIZED'){ownerToken='';sessionStorage.removeItem('sf_owner_token');closeOwnerModal('ownerUploadModal');openOwnerModal('ownerLoginModal');}throw new Error(result.message||'Upload failed.');}
+  $('#ownerImage').value='';$('#ownerImageTitle').value='';$('#ownerImageCaption').value='';closeOwnerModal('ownerUploadModal');notify('Photo published to your gallery!');await loadCloudGallery();
+ }catch(error){notify(error.message||'Upload failed.');}
+ finally{button.disabled=false;button.textContent='Publish photo ↗';}
+}
+loadCloudGallery();
+
+$('#closeImage').addEventListener('click',()=>{$('#imageModal').classList.remove('open');document.body.style.overflow='';});
+$('#imageModal').addEventListener('click',e=>{if(e.target.id==='imageModal'){$('#imageModal').classList.remove('open');document.body.style.overflow='';}});
+
+/* =====================================
+   TERMINAL
+===================================== */
+const output=$('#terminalOutput');
+
+const commands={
+ help:()=>`AVAILABLE COMMANDS
+
+help      - Show commands
+about     - About Arfan
+skills    - My skills
+projects  - Project list
+contact   - Contact information
+date      - Current date
+secret    - Secret room
+clear     - Clear terminal`,
+ about:()=>`Hello! I'm Arfan.
+A creative developer and technology enthusiast.
+Username: sempurnakanfann`,
+ skills:()=>`SKILLS
+- HTML / CSS / JavaScript
+- C++ / Python
+- Arduino / ESP32
+- UI / UX Design`,
+ projects:()=>`MY PROJECTS
+1. Kapsul Masa
+2. Ruang Kata
+3. 3D Model Studio
+4. Pomodoro Timer
+5. HTML Viewer`,
+ contact:()=>`GITHUB: github.com/sempurnakanfann
+Explore the Contact section for more.`,
+ date:()=>new Date().toString(),
+ secret:()=>{
+  location.hash='more';
+  setTimeout(()=>$('#secretInput').focus(),400);
+  return 'Find the Secret Room below.';
+ },
+ vyla:()=>`VYLA // THE LITTLE PIGEON
+A tiny guardian of this digital space.
+Team spirit: Vigeon Velocity 🕊`,
+ coffee:()=>`COFFEE.exe launched ☕
+Fuel for late-night ideas and impossible bugs.`,
+ 42:()=>`42.
+The answer to life, the universe, and everything.
+But the question is yours to discover.`,
+ sudo:()=>`Permission denied.
+Nice try, curious developer. 😉`,
+ matrix:()=>{
+  triggerMatrixEgg();
+  return 'Wake up, Arfan...';
+ },
+ pigeon:()=>{
+  triggerPigeonEgg();
+  return 'A wild pigeon appeared. 🕊';
+ },
+ clear:()=>{
+  output.textContent='';
+  return '';
+ }
+};
+
+$('#terminalForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const input=$('#terminalInput');
+ const command=input.value.trim().toLowerCase();
+ if(!command)return;
+
+ output.textContent+='\narfan@portfolio:~$ '+command+'\n';
+
+ if(commands[command]){
+  output.textContent+=commands[command]()+'\n';
+ }else{
+  output.textContent+='Command not found. Type "help".\n';
+ }
+
+ output.scrollTop=output.scrollHeight;
+ input.value='';
+});
+
+/* =====================================
+   MUSIC PLAYER
+===================================== */
+const audio=$('#audioPlayer');
+const playButton=$('#playSong');
+const disc=$('#musicDisc');
+const visualizer=$('#visualizer');
+const musicProgress=$('#musicProgress');
+
+const songs=[];
+let songIndex=0;
+
+function addSong(file){
+ const url=URL.createObjectURL(file);
+ songs.push({name:file.name.replace(/\.[^/.]+$/,''),url});
+ if(songs.length===1)loadSong(0);
+ notify('Music added!');
+}
+
+function loadSong(index){
+ if(!songs.length)return;
+ songIndex=(index+songs.length)%songs.length;
+ audio.src=songs[songIndex].url;
+ $('#songTitle').textContent=songs[songIndex].name;
+ $('#songArtist').textContent='Local audio file';
+ audio.load();
+ playButton.textContent='▶';
+ disc.classList.remove('playing');
+ visualizer.classList.remove('active');
+}
+
+function playMusic(){
+ if(!audio.src){
+  notify('Please add a music file first.');
+  return;
+ }
+ if(audio.paused){
+  audio.play().then(()=>{
+   playButton.textContent='Ⅱ';
+   disc.classList.add('playing');
+   visualizer.classList.add('active');
+  }).catch(()=>notify('Unable to play this audio file.'));
+ }else{
+  audio.pause();
+  playButton.textContent='▶';
+  disc.classList.remove('playing');
+  visualizer.classList.remove('active');
+ }
+}
+
+$('#musicUpload').addEventListener('change',e=>{
+ [...e.target.files].forEach(addSong);
+ e.target.value='';
+});
+
+playButton.addEventListener('click',playMusic);
+
+$('#prevSong').addEventListener('click',()=>{
+ if(songs.length)loadSong(songIndex-1);
+});
+$('#nextSong').addEventListener('click',()=>{
+ if(songs.length)loadSong(songIndex+1);
+});
+
+audio.addEventListener('ended',()=>{
+ if(songs.length>1)loadSong(songIndex+1);
+ else{
+  playButton.textContent='▶';
+  disc.classList.remove('playing');
+  visualizer.classList.remove('active');
+ }
+});
+
+function formatTime(seconds){
+ if(!Number.isFinite(seconds))return '0:00';
+ return Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0');
+}
+
+audio.addEventListener('loadedmetadata',()=>{
+ $('#duration').textContent=formatTime(audio.duration);
+});
+
+audio.addEventListener('timeupdate',()=>{
+ if(!audio.duration)return;
+ musicProgress.value=audio.currentTime/audio.duration*100;
+ $('#currentTime').textContent=formatTime(audio.currentTime);
+});
+
+musicProgress.addEventListener('input',()=>{
+ if(audio.duration)audio.currentTime=musicProgress.value/100*audio.duration;
+});
+
+/* =====================================
+   GUESTBOOK - GOOGLE SHEETS BACKEND
+===================================== */
+async function loadGuestbook(){
+ const list=$('#guestList');
+ try{
+  const result=await apiGet('guestbook');
+  if(!result.success)throw new Error();
+  list.replaceChildren();
+  const messages=result.items||[];
+  if(!messages.length){const empty=document.createElement('div');empty.className='empty glass';empty.textContent='No messages yet. Be the first to leave one!';list.append(empty);return;}
+  messages.forEach(message=>{
+   const card=document.createElement('article');card.className='guest-entry glass';
+   const name=document.createElement('strong');name.textContent=message.name;
+   const content=document.createElement('p');content.textContent=message.message;
+   const date=document.createElement('small');date.textContent=message.timestamp?new Date(message.timestamp).toLocaleString() : '';
+   card.append(name,content,date);list.append(card);
+  });
+ }catch(error){list.textContent='Guestbook is temporarily unavailable. Please try again later.';}
+}
+$('#guestForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const name=$('#guestName').value.trim(),message=$('#guestMessage').value.trim();
+ if(!name||!message)return;
+ const button=$('#guestForm button[type="submit"]');button.disabled=true;button.textContent='Posting...';
+ try{
+  const result=await apiPost({action:'guestbook',name:name.slice(0,35),message:message.slice(0,250)});
+  if(!result.success)throw new Error(result.message||'Unable to post message.');
+  $('#guestForm').reset();await loadGuestbook();notify('Thank you for your message!');
+ }catch(error){notify(error.message||'Unable to post message.');}
+ finally{button.disabled=false;button.textContent='Post Message ↗';}
+});
+loadGuestbook();
+
+/* =====================================
+   BUSINESS CARD - DOWNLOAD PNG
+===================================== */
+$('#downloadPNG').addEventListener('click',()=>{
+ const canvas=document.createElement('canvas');
+ const ctx=canvas.getContext('2d');
+ canvas.width=1600;
+ canvas.height=1000;
+
+ // Warm cream background and elegant card surface
+ const bg=ctx.createLinearGradient(0,0,1600,1000);
+ bg.addColorStop(0,'#f5f0e6');
+ bg.addColorStop(1,'#e8dece');
+ ctx.fillStyle=bg;
+ ctx.fillRect(0,0,1600,1000);
+
+ // Soft decorative circles
+ ctx.fillStyle='rgba(190,158,112,.13)';
+ ctx.beginPath();ctx.arc(1450,120,260,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='rgba(190,158,112,.10)';
+ ctx.beginPath();ctx.arc(100,920,220,0,Math.PI*2);ctx.fill();
+
+ // Main card with subtle shadow
+ ctx.save();
+ ctx.shadowColor='rgba(45,38,28,.14)';
+ ctx.shadowBlur=45;ctx.shadowOffsetY=18;
+ ctx.fillStyle='#fffdf8';
+ ctx.beginPath();ctx.roundRect(105,95,1390,810,38);ctx.fill();
+ ctx.restore();
+
+ // Accent line
+ ctx.fillStyle='#b89a70';
+ ctx.beginPath();ctx.roundRect(105,95,14,810,7);ctx.fill();
+
+ // Avatar monogram
+ ctx.fillStyle='#d7c3a6';
+ ctx.beginPath();ctx.arc(800,300,105,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#fffaf1';
+ ctx.font='bold 112px Georgia';ctx.textAlign='center';ctx.textBaseline='middle';
+ ctx.fillText('A.',800,300);
+
+ // Name and role
+ ctx.fillStyle='#29251f';
+ ctx.font='bold 76px Georgia';
+ ctx.fillText('sempurnakanfann.',800,485);
+ ctx.fillStyle='#827765';
+ ctx.font='32px Arial, sans-serif';
+ ctx.fillText('Creative Developer  ·  Programmer  ·  Technology Enthusiast',800,555);
+ ctx.fillStyle='#a18a68';
+ ctx.font='italic 30px Georgia';
+ ctx.fillText('Building ideas into digital experiences.',800,625);
+
+ // Divider and contact details
+ ctx.strokeStyle='#e8dfd2';ctx.lineWidth=2;
+ ctx.beginPath();ctx.moveTo(360,700);ctx.lineTo(1240,700);ctx.stroke();
+ ctx.fillStyle='#4d4539';
+ ctx.font='28px Arial, sans-serif';
+ ctx.fillText('GITHUB',800,765);
+ ctx.fillStyle='#9a805b';
+ ctx.font='30px Arial, sans-serif';
+ ctx.fillText('github.com/sempurnakanfann',800,815);
+ ctx.fillStyle='#aaa08f';
+ ctx.font='20px Arial, sans-serif';
+ ctx.fillText('DIGITAL BUSINESS CARD  ·  2026',800,865);
+
+ canvas.toBlob(blob=>{
+  if(!blob){notify('Unable to create PNG. Please try again.');return;}
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='sempurnakanfann-business-card.png';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  notify('Business card PNG downloaded!');
+ },'image/png');
+});
+
+/* =====================================
+   SECRET ROOM
+===================================== */
+$('#secretForm').addEventListener('submit',e=>{
+ e.preventDefault();
+
+ const value=$('#secretInput').value.trim().toLowerCase();
+
+ if(value==='sempurnakanfann'){
+  $('#secretContent').classList.add('unlocked');
+  $('#secretScreen').style.display='none';
+  notify('Secret room unlocked!');
+ }else{
+  notify('Incorrect passphrase. Try again!');
+  $('#secretInput').value='';
+ }
+});
+
+/* =====================================
+   SCROLL PROGRESS / BACK TOP
+===================================== */
+function onScroll(){
+ const max=document.documentElement.scrollHeight-innerHeight;
+ $('#progress').style.width=(max>0?scrollY/max*100:0)+'%';
+ $('#topBtn').classList.toggle('show',scrollY>400);
+}
+window.addEventListener('scroll',onScroll,{passive:true});
+
+$('#topBtn').addEventListener('click',()=>{
+ window.scrollTo({top:0,behavior:reduced?'instant':'smooth'});
+});
+
+/* =====================================
+   KEYBOARD EASTER EGG
+===================================== */
+let keySequence='';
+
+document.addEventListener('keydown',e=>{
+ if(['INPUT','TEXTAREA'].includes(document.activeElement.tagName))return;
+
+ keySequence+=e.key.toLowerCase();
+ keySequence=keySequence.slice(-5);
+
+ if(keySequence==='arfan'){
+  location.hash='more';
+  setTimeout(()=>{
+   $('#secretInput').focus();
+   notify('You discovered a hidden shortcut!');
+  },350);
+ }
+});
+
+/* =====================================
+   EXTRA EASTER EGGS
+===================================== */
+function triggerMatrixEgg(){
+ let overlay=document.querySelector('#egg-overlay');
+ if(!overlay){
+  overlay=document.createElement('div');
+  overlay.id='egg-overlay';
+  overlay.innerHTML=`<div class="egg-card">
+   <h2>WAKE UP, ARFAN.</h2>
+   <p>Follow the white rabbit.<br>
+   The portfolio is only the beginning.<br><br>
+   SYSTEM STATUS: CURIOUS<br>CREATIVITY: UNLIMITED<br>BUGS: STILL LOADING...</p>
+   <button type="button" id="egg-close">Return to reality</button>
+  </div>`;
+  document.body.appendChild(overlay);
+  overlay.addEventListener('click',e=>{
+   if(e.target===overlay||e.target.id==='egg-close')overlay.classList.remove('show');
+  });
+ }
+ overlay.classList.add('show');
+ clearTimeout(window.sfEggTimer);
+ window.sfEggTimer=setTimeout(()=>overlay.classList.remove('show'),6500);
+}
+function triggerPigeonEgg(){
+ const bird=document.createElement('div');
+ bird.className='egg-pigeon';
+ bird.textContent='🕊️';
+ bird.setAttribute('aria-hidden','true');
+ document.body.appendChild(bird);
+ setTimeout(()=>bird.remove(),2500);
+}
+const konamiKeys=['arrowup','arrowup','arrowdown','arrowdown','arrowleft','arrowright','arrowleft','arrowright','b','a'];
+let konamiProgress=0;
+document.addEventListener('keydown',e=>{
+ if(['INPUT','TEXTAREA'].includes(document.activeElement.tagName))return;
+ const key=e.key.toLowerCase();
+ konamiProgress=key===konamiKeys[konamiProgress]?konamiProgress+1:(key===konamiKeys[0]?1:0);
+ if(konamiProgress===konamiKeys.length){
+  konamiProgress=0;
+  document.body.classList.add('egg-flash');
+  triggerPigeonEgg();
+  notify('KONAMI UNLOCKED — secret pigeon mode! 🕊️');
+  setTimeout(()=>document.body.classList.remove('egg-flash'),700);
+ }
+});
+let logoTapCount=0,logoTapTimer;
+const brandLogo=document.querySelector('.logo');
+if(brandLogo){
+ brandLogo.addEventListener('click',()=>{
+  logoTapCount++;
+  clearTimeout(logoTapTimer);
+  logoTapTimer=setTimeout(()=>logoTapCount=0,1800);
+  if(logoTapCount>=7){
+   logoTapCount=0;
+   notify('You found the creator shortcut. Try "vyla" in the terminal. ✨');
+   triggerPigeonEgg();
+  }
+ });
+}
+
+/* =====================================
+   GLOBAL KEYBOARD MODAL
+===================================== */
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){
+  closePreview();
+  $('#imageModal').classList.remove('open');
+  $('#ownerLoginModal').classList.remove('open');
+  $('#ownerUploadModal').classList.remove('open');
+  document.body.style.overflow='';
+ }
+});
+
+
+/* =====================================
+   LIVE VISITOR ANALYTICS
+   Anonymous IDs only — no IP/location/device fingerprinting.
+===================================== */
+const SF_VISITOR_KEY='sf_analytics_visitor_v1';
+const SF_SESSION_KEY='sf_analytics_session_v1';
+let sfVisitorId=localStorage.getItem(SF_VISITOR_KEY);
+if(!sfVisitorId){sfVisitorId=(crypto.randomUUID?crypto.randomUUID():('v-'+Date.now()+'-'+Math.random().toString(36).slice(2)));localStorage.setItem(SF_VISITOR_KEY,sfVisitorId);}
+let sfSessionId=sessionStorage.getItem(SF_SESSION_KEY);
+if(!sfSessionId){sfSessionId=(crypto.randomUUID?crypto.randomUUID():('s-'+Date.now()+'-'+Math.random().toString(36).slice(2)));sessionStorage.setItem(SF_SESSION_KEY,sfSessionId);}
+let sfLastTrackedPage='';
+let sfAnalyticsTimer=null;
+
+function sfPageName(){
+ const id=(location.hash.replace('#','')||'home').toLowerCase();
+ const names={home:'Home',about:'About',skills:'Skills',projects:'Projects',journey:'Journey',gallery:'Gallery',more:'More'};
+ return names[id]||'Home';
+}
+async function sfTrack(kind='heartbeat',page=sfPageName()){
+ if(!API_URL||API_URL.includes('PASTE_YOUR'))return;
+ try{
+  await apiPost({action:'track',visitorId:sfVisitorId,sessionId:sfSessionId,page,kind});
+ }catch(e){/* analytics must never interrupt the portfolio */}
+}
+function sfTrackPage(){
+ const page=sfPageName();
+ if(page===sfLastTrackedPage)return;
+ sfLastTrackedPage=page;
+ sfTrack('pageview',page);
+}
+async function sfLoadPublicAnalytics(){
+ if(!API_URL||API_URL.includes('PASTE_YOUR'))return;
+ try{
+  const result=await apiGet('analytics');
+  if(!result.success)return;
+  $('#anTotal').textContent=Number(result.totalVisitors||0).toLocaleString();
+  $('#anActive').textContent=Number(result.activeVisitors||0).toLocaleString();
+  $('#anToday').textContent=Number(result.todayVisitors||0).toLocaleString();
+  $('#anViews').textContent=Number(result.pageViews||0).toLocaleString();
+  $('#analyticsUpdated').textContent='Updated '+new Date().toLocaleTimeString();
+ }catch(e){$('#analyticsUpdated').textContent='Analytics temporarily unavailable';}
+}
+function sfOpenAnalyticsModal(id){$('#'+id).classList.add('open');}
+function sfCloseAnalyticsModal(id){$('#'+id).classList.remove('open');}
+document.querySelectorAll('[data-close-analytics]').forEach(b=>b.addEventListener('click',()=>sfCloseAnalyticsModal(b.dataset.closeAnalytics)));
+$('#openAnalyticsOwner').addEventListener('click',()=>{
+ if(ownerToken){sfOpenAnalyticsModal('analyticsDashboardModal');sfLoadOwnerAnalytics();}
+ else sfOpenAnalyticsModal('analyticsLoginModal');
+});
+$('#analyticsLoginForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const button=e.currentTarget.querySelector('button[type="submit"]');
+ button.disabled=true;button.textContent='Checking…';
+ try{
+  const result=await apiPost({action:'login',password:$('#analyticsPassword').value});
+  if(!result.success)throw new Error(result.message||'Incorrect password.');
+  ownerToken=result.token;sessionStorage.setItem('sf_owner_token',ownerToken);
+  $('#analyticsPassword').value='';sfCloseAnalyticsModal('analyticsLoginModal');
+  sfOpenAnalyticsModal('analyticsDashboardModal');await sfLoadOwnerAnalytics();
+ }catch(err){notify(err.message||'Unable to sign in.');}
+ finally{button.disabled=false;button.textContent='Unlock ↗';}
+});
+async function sfLoadOwnerAnalytics(){
+ try{
+  const result=await apiPost({action:'adminAnalytics',token:ownerToken});
+  if(!result.success){if(result.code==='UNAUTHORIZED'){ownerToken='';sessionStorage.removeItem('sf_owner_token');sfCloseAnalyticsModal('analyticsDashboardModal');sfOpenAnalyticsModal('analyticsLoginModal');}throw new Error(result.message||'Unable to load analytics.');}
+  $('#ownerTotal').textContent=Number(result.totalVisitors||0).toLocaleString();
+  $('#ownerActive').textContent=Number(result.activeVisitors||0).toLocaleString();
+  $('#ownerToday').textContent=Number(result.todayVisitors||0).toLocaleString();
+  $('#ownerViews').textContent=Number(result.pageViews||0).toLocaleString();
+  const pages=$('#popularPages');pages.replaceChildren();
+  (result.popularPages||[]).forEach(item=>{const tr=document.createElement('tr');const a=document.createElement('td');const b=document.createElement('td');a.textContent=item.page;b.textContent=item.views;tr.append(a,b);pages.append(tr);});
+  if(!pages.children.length){const tr=document.createElement('tr');tr.innerHTML='<td colspan="2">No page views yet.</td>';pages.append(tr);}
+  const recent=$('#recentActivity');recent.replaceChildren();
+  (result.recentActivity||[]).forEach(item=>{const tr=document.createElement('tr');[item.page,item.kind,new Date(item.timestamp).toLocaleString()].forEach(value=>{const td=document.createElement('td');td.textContent=value;tr.append(td);});recent.append(tr);});
+  if(!recent.children.length){const tr=document.createElement('tr');tr.innerHTML='<td colspan="3">No recent activity.</td>';recent.append(tr);}
+  $('#ownerAnalyticsUpdated').textContent='Updated '+new Date().toLocaleTimeString();
+ }catch(err){notify(err.message||'Analytics unavailable.');}
+}
+$('#refreshOwnerAnalytics').addEventListener('click',sfLoadOwnerAnalytics);
+$('#analyticsLogout').addEventListener('click',()=>{
+ ownerToken='';sessionStorage.removeItem('sf_owner_token');
+ sfCloseAnalyticsModal('analyticsDashboardModal');notify('Owner dashboard locked.');
+});
+$('#analyticsLoginModal').addEventListener('click',e=>{if(e.target.id==='analyticsLoginModal')sfCloseAnalyticsModal('analyticsLoginModal');});
+$('#analyticsDashboardModal').addEventListener('click',e=>{if(e.target.id==='analyticsDashboardModal')sfCloseAnalyticsModal('analyticsDashboardModal');});
+window.addEventListener('hashchange',()=>{sfTrackPage();});
+window.addEventListener('pagehide',()=>sfTrack('heartbeat',sfPageName()));
+sfTrackPage();
+sfTrack('heartbeat');
+sfLoadPublicAnalytics();
+sfAnalyticsTimer=setInterval(()=>{sfTrack('heartbeat');sfLoadPublicAnalytics();},30000);
+setInterval(sfLoadPublicAnalytics,10000);
+
+/* =====================================
+   START
+===================================== */
+navigate();
+onScroll();
+observeReveals();
+
+</script>
+
+<!-- OWNER ANALYTICS LOGIN + DASHBOARD -->
+<div class="analytics-modal" id="analyticsLoginModal">
+ <div class="analytics-panel" style="max-width:470px">
+  <div class="analytics-panel-head"><div><span class="eyebrow">PRIVATE ACCESS</span><h2>Owner analytics.</h2><p class="analytics-note">Sign in with your owner password to view detailed statistics.</p></div><button class="analytics-close" data-close-analytics="analyticsLoginModal">×</button></div>
+  <form class="analytics-login" id="analyticsLoginForm">
+   <input type="password" id="analyticsPassword" placeholder="Owner password" autocomplete="current-password" required>
+   <button type="submit">Unlock ↗</button>
+  </form>
+ </div>
+</div>
+<div class="analytics-modal" id="analyticsDashboardModal">
+ <div class="analytics-panel">
+  <div class="analytics-panel-head"><div><span class="eyebrow">PRIVATE OWNER AREA</span><h2>Visitor analytics.</h2><p class="analytics-note">Detailed traffic overview for sempurnakanfann.</p></div><button class="analytics-close" data-close-analytics="analyticsDashboardModal">×</button></div>
+  <div class="analytics-grid">
+   <div class="analytics-card"><span>Total visitors</span><strong id="ownerTotal">—</strong></div>
+   <div class="analytics-card"><span>Active now</span><strong id="ownerActive">—</strong></div>
+   <div class="analytics-card"><span>Today's visitors</span><strong id="ownerToday">—</strong></div>
+   <div class="analytics-card"><span>Page views</span><strong id="ownerViews">—</strong></div>
+  </div>
+  <h3 style="margin-top:28px;font-family:'Playfair Display',serif;font-weight:500;font-size:1.35rem">Most viewed pages</h3>
+  <table class="analytics-table"><thead><tr><th>Page</th><th>Views</th></tr></thead><tbody id="popularPages"><tr><td colspan="2">Loading…</td></tr></tbody></table>
+  <h3 style="margin-top:28px;font-family:'Playfair Display',serif;font-weight:500;font-size:1.35rem">Recent activity</h3>
+  <table class="analytics-table"><thead><tr><th>Page / event</th><th>Activity</th><th>Time</th></tr></thead><tbody id="recentActivity"><tr><td colspan="3">Loading…</td></tr></tbody></table>
+  <p class="analytics-note">Privacy note: this dashboard stores anonymous visitor/session IDs and page activity only. It does not collect IP addresses, names, precise locations or device fingerprints. Active visitors are estimated from a heartbeat in the last 5 minutes. Visitor countries are not collected.</p>
+  <div class="analytics-actions"><button class="analytics-owner-btn" id="refreshOwnerAnalytics">Refresh now ↻</button><button class="analytics-owner-btn" id="analyticsLogout">Lock dashboard</button><span class="analytics-note" id="ownerAnalyticsUpdated"></span></div>
+ </div>
+</div>
+
+</body>
+</html>
